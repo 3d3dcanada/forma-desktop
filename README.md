@@ -14,12 +14,9 @@ Grab the latest installer from **[Releases](../../releases)**, or from
 | Platform | Package |
 |---|---|
 | Windows | `.exe` (setup) or `.msi` |
-| macOS, Apple Silicon (M1 and later) | `.dmg` |
+| macOS, Apple Silicon (M1 and later) | `.dmg` with `aarch64` in its name |
+| macOS, Intel | `.dmg` with `x64` in its name |
 | Linux (Ubuntu / Debian) | `.deb` |
-
-**Intel Macs are not covered yet.** The build is written and runs, but packaging it into a
-`.dmg` currently hangs on our build machines, so there is no Intel download rather than a
-broken one. It is being worked on. Apple Silicon, Windows and Linux are unaffected.
 
 A universal binary that covers both Macs at once is not an option here: FORMA bundles a Python
 runtime whose native CAD kernel wheels are published per architecture and not as universal
