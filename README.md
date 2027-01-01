@@ -1,5 +1,11 @@
 # GaryCAD
 
+[![Latest release](https://img.shields.io/github/v/release/3d3dcanada/forma-desktop)](https://github.com/3d3dcanada/forma-desktop/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/3d3dcanada/forma-desktop/total)](https://github.com/3d3dcanada/forma-desktop/releases)
+[![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](LICENSE)
+
+![A phone stand in GaryCAD, with one edge picked to be rounded](media/garycad.webp)
+
 **GaryCAD** is 3D3D's free CAD app. It was called FORMA up to version 2.9.1. Build a part by hand
 from ready shapes, sketch it, or describe it in words. You get exact CAD geometry (STEP), files to
 print (STL), engineering blueprints, and a check for thin walls before you print.
@@ -55,6 +61,10 @@ given where credit is due:
 
 Input and feedback are genuinely welcome. [Open an issue](../../issues) and tell us what you
 think, what's missing, or what you'd build with it.
+
+## Contributing
+
+Fixes and ideas are welcome. [How to send one](https://github.com/3d3dcanada/.github/blob/main/CONTRIBUTING.md). Report a security problem [in private](../../security/advisories/new).
 
 ## Licence
 
