@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The part in 3D</title>
+<!-- GaryCAD's card for MCP Apps. One file: it draws with WebGL itself and loads nothing. -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: var(--color-background-primary, light-dark(#ffffff, #1d1f23));
+    --field: var(--color-background-secondary, light-dark(#f1f3f5, #2a2d33));
+    --ink: var(--color-text-primary, light-dark(#1b1f24, #eceef1));
+    --quiet: var(--color-text-secondary, light-dark(#59626d, #a9b1bb));
+    --line: var(--color-border-primary, light-dark(#d5dade, #3f444c));
+    --focus: var(--color-ring-primary, light-dark(#1f6fd1, #7db4ff));
+    --round: var(--border-radius-md, 7px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { font: 13px/1.45 var(--font-sans, system-ui, sans-serif); color: var(--ink); background: var(--page); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 12px 8px; }
+  h1 { font-size: 14px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  header p { margin: 0; color: var(--quiet); }
+  .stage { position: relative; height: 380px; background: var(--field); }
+  .full .stage { height: max(260px, calc(100vh - 210px)); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  #picture { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  #note { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 24px; text-align: center; color: var(--quiet); pointer-events: none; }
+  .turn { position: absolute; right: 8px; top: 8px; display: grid; gap: 4px; }
+  button { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: var(--round); padding: 5px 10px; cursor: pointer; }
+  button:hover { border-color: var(--quiet); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .turn button { width: 32px; height: 32px; padding: 0; font-size: 16px; line-height: 1; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 12px; }
+  .tools > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .cut { flex: 1 1 260px; }
+  .cut input { flex: 1; min-width: 90px; accent-color: var(--focus); }
+  .cut output { min-width: 68px; text-align: right; font-variant-numeric: tabular-nums; color: var(--quiet); }
+  select { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: var(--round); padding: 4px 6px; }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  .bodies i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line); }
+  details { padding: 0 12px 10px; }
+  summary { cursor: pointer; width: max-content; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 3px 20px; margin: 6px 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding: 2px 0; }
+  dt { color: var(--quiet); overflow-wrap: anywhere; } dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #said { color: var(--quiet); margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><h1 id="name">Part</h1><p id="size"></p></header>
+<div class="stage">
+  <canvas id="canvas" tabindex="0" role="img" aria-label="The part in 3D. Arrow keys turn it, plus and minus zoom, 0 shows all of it." hidden></canvas>
+  <img id="picture" alt="The part" hidden>
+  <p id="note" role="status">Loading the part…</p>
+  <div class="turn" id="turn" hidden>
+    <button type="button" id="closer" title="Closer" aria-label="Closer">+</button>
+    <button type="button" id="farther" title="Farther" aria-label="Farther">−</button>
+    <button type="button" id="all" title="Show all of it" aria-label="Show all of it">⌂</button>
+    <button type="button" id="full" title="Full screen" aria-label="Full screen" hidden>⛶</button>
+  </div>
+</div>
+<div class="tools" id="tools" hidden>
+  <div class="bodies" id="bodies" role="group" aria-label="Bodies" hidden></div>
+  <div class="cut">
+    <label>Section <select id="axis"><option value="">off</option><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label>
+    <input type="range" id="place" min="0" max="1000" value="500" aria-label="Where the section is" hidden><output id="where"></output>
+  </div>
+  <button type="button" id="open">Open in GaryCAD</button>
+  <p id="said" role="status" hidden></p>
+</div>
+<details id="sizes" open hidden><summary>Sizes</summary><dl id="list"></dl></details>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+/* ---------------------------------------------------------------- talking to the app (MCP Apps, 2026-01-26) */
+const waiting = new Map();
+let lastId = 0, host = {}, context = {};
+const post = (message) => parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+const tell = (method, params = {}) => post({ method, params });
+const ask = (method, params = {}) => new Promise((done, fail) => { waiting.set(++lastId, { done, fail }); post({ id: lastId, method, params }); });
+
+addEventListener("message", ({ source, data }) => {
+  if (source !== parent || data?.jsonrpc !== "2.0") return;
+  if (!data.method) {
+    const asked = waiting.get(data.id);
+    waiting.delete(data.id);
+    if (data.error) asked?.fail(new Error(data.error.message)); else asked?.done(data.result);
+    return;
+  }
+  heard[data.method]?.(data.params ?? {});
+  if (data.id !== undefined) post(data.method === "ping" || data.method === "ui/resource-teardown" ? { id: data.id, result: {} } : { id: data.id, error: { code: -32601, message: "Method not found" } });
+});
+
+const heard = {
+  "ui/notifications/tool-input": ({ arguments: given }) => { asked = given ?? {}; },
+  "ui/notifications/tool-result": (result) => void show(result),
+  "ui/notifications/tool-cancelled": () => say("This look was stopped."),
+  "ui/notifications/host-context-changed": (changes) => { context = { ...context, ...changes }; dress(changes); },
+};
+
+function dress({ theme, styles, displayMode, safeAreaInsets }) {
+  if (theme) document.documentElement.style.colorScheme = theme;
+  for (const [key, value] of Object.entries(styles?.variables ?? {})) if (value) document.documentElement.style.setProperty(key, value);
+  if (displayMode) document.body.classList.toggle("full", displayMode === "fullscreen");
+  if (safeAreaInsets) { const { top, right, bottom, left } = safeAreaInsets; document.body.style.padding = `${top}px ${right}px ${bottom}px ${left}px`; }
+  $("full").hidden = !context.availableDisplayModes?.includes("fullscreen");
+  draw();
+}
+
+async function read(uri) {
+  const { contents: [found] } = await ask("resources/read", { uri });
+  if (found.text !== undefined) return found.text;
+  return Uint8Array.from(atob(found.blob), (c) => c.charCodeAt(0));
+}
+
+/* ---------------------------------------------------------------- the part */
+let asked = {}, part = null, plane = null;                     // plane: {axis, at} in mm
+const look = { azimuth: -45, elevation: 35.264, zoom: 1, x: 0, y: 0 };
+const VIEWS = { front: [-90, 0], back: [90, 0], right: [0, 0], left: [180, 0], top: [-90, 90], bottom: [-90, -90] };
+
+function say(text) { $("note").textContent = text; $("note").hidden = !text; }
+
+async function show(result) {
+  const words = result.content?.find((c) => c.type === "text")?.text ?? "", image = result.content?.find((c) => c.type === "image");
+  let reply = {};
+  try { reply = JSON.parse(words); } catch { /* not ours to read */ }
+  $("name").textContent = asked.project ?? "Part";
+  const pictureOnly = (why) => {
+    if (image) { $("picture").src = `data:${image.mimeType};base64,${image.data}`; $("picture").hidden = false; $("canvas").hidden = true; }
+    say(image ? "" : why);
+  };
+  if (result.isError || !reply.ok) return pictureOnly(reply.error ?? "There is nothing to show.");
+  if (asked.compare || reply.rev === undefined) return pictureOnly("There is nothing to show.");
+  try {
+    if (!host.hostCapabilities?.serverResources) throw new Error("this app does not hand the part to the card");
+    const packed = await read(`ui://forma/part/${encodeURIComponent(asked.project)}/${reply.rev}`);
+    part = unpack(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    begin();
+  } catch (error) {
+    tell("notifications/message", { level: "warning", logger: "garycad", data: `The card shows the picture: ${error.message}` });
+    return pictureOnly(error.message);
+  }
+  controls();
+  say("");
+}
+
+function unpack(buffer) {
+  const length = new DataView(buffer).getUint32(0, true);
+  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)));
+  let at = 4 + length;
+  const take = (Kind, count) => { const bytes = count * Kind.BYTES_PER_ELEMENT, out = new Kind(buffer.slice(at, at + bytes)); at += bytes; return out; };
+  for (const body of head.bodies) {
+    body.points = take(Uint16Array, body.corners * 3);
+    body.normals = take(Int8Array, body.corners * 3);
+    body.index = take(Uint32Array, body.triangles * 3);
+    body.linesAt = take(Uint16Array, body.linePoints * 3);
+    body.ends = take(Uint32Array, body.lines * 2);
+  }
+  return head;
+}
+
+/* ---------------------------------------------------------------- drawing */
+const VERTEX = `#version 300 es
+in vec3 point; in vec3 normal;
+uniform vec3 low; uniform float unit; uniform mat3 turn; uniform vec3 middle; uniform vec4 fit; uniform float depth; uniform float nearer;
+out vec3 place; out vec3 facing;
+void main() {
+  place = low + point * unit;
+  facing = turn * normal;
+  vec3 seen = turn * (place - middle);
+  gl_Position = vec4(seen.xy * fit.xy + fit.zw, -seen.z / depth - nearer, 1.0);
+}`;
+const FRAGMENT = `#version 300 es
+precision highp float;
+in vec3 place; in vec3 facing;
+uniform vec3 color; uniform vec4 cut; uniform int kind;                // kind: 0 a face, 1 a line, 2 where the section goes through
+out vec4 shown;
+void main() {
+  if (kind == 2) {
+    float stripe = smoothstep(0.35, 0.65, abs(fract((gl_FragCoord.x + gl_FragCoord.y) / 11.0) - 0.5) * 2.0);
+    shown = vec4(mix(color * 0.62, color * 0.86, stripe), 1.0);
+    return;
+  }
+  if (dot(cut.xyz, place) > cut.w) discard;
+  if (kind == 1) { shown = vec4(color, 1.0); return; }
+  vec3 n = normalize(facing) * (gl_FrontFacing ? 1.0 : -1.0);
+  float light = 0.42 + 0.5 * max(0.0, dot(n, normalize(vec3(-0.35, 0.55, 0.8)))) + 0.16 * max(0.0, dot(n, normalize(vec3(0.7, -0.2, 0.5))));
+  shown = vec4(color * light + 0.05 * pow(max(0.0, n.z), 20.0), 1.0);
+}`;
+let gl = null, program = null, at = {}, sheet = null, queued = false;
+
+function begin() {
+  const canvas = $("canvas");
+  canvas.hidden = false;
+  gl ??= canvas.getContext("webgl2", { antialias: true, alpha: true, stencil: true, premultipliedAlpha: false });
+  if (!gl) { canvas.hidden = true; throw new Error("this app has no 3D drawing"); }
+  program = gl.createProgram();
+  for (const [type, text] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.bindAttribLocation(program, 0, "point"); gl.bindAttribLocation(program, 1, "normal");
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("this app's 3D drawing did not start");
+  at = Object.fromEntries(["low", "unit", "turn", "middle", "fit", "depth", "nearer", "color", "cut", "kind"].map((n) => [n, gl.getUniformLocation(program, n)]));
+  const buffer = (target, data) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, data, gl.STATIC_DRAW); };
+  for (const body of part.bodies) {
+    body.faces = gl.createVertexArray(); gl.bindVertexArray(body.faces);
+    buffer(gl.ARRAY_BUFFER, body.points); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 0, 0);
+    buffer(gl.ARRAY_BUFFER, body.normals); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 0, 0);
+    buffer(gl.ELEMENT_ARRAY_BUFFER, body.index);
+    body.outline = gl.createVertexArray(); gl.bindVertexArray(body.outline);
+    buffer(gl.ARRAY_BUFFER, body.linesAt); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 0, 0);
+    buffer(gl.ELEMENT_ARRAY_BUFFER, body.ends);
+    body.rgb = [1, 3, 5].map((i) => parseInt(body.color.slice(i, i + 2), 16) / 255);
+  }
+  sheet = { faces: gl.createVertexArray(), corners: gl.createBuffer() };
+  gl.bindVertexArray(sheet.faces); gl.bindBuffer(gl.ARRAY_BUFFER, sheet.corners);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+}
+$("canvas").addEventListener("webglcontextlost", (event) => { event.preventDefault(); });
+$("canvas").addEventListener("webglcontextrestored", () => { begin(); draw(); });
+
+/** Rows: right, up, towards the viewer. The same directions as GaryCAD's pictures. */
+function axes() {
+  const a = look.azimuth * Math.PI / 180, e = look.elevation * Math.PI / 180;
+  const out = [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)], right = [-Math.sin(a), Math.cos(a), 0];
+  return [right, [out[1] * right[2] - out[2] * right[1], out[2] * right[0] - out[0] * right[2], out[0] * right[1] - out[1] * right[0]], out];
+}
+/** Pixels for each mm. */
+function scale() {
+  const { clientWidth: w, clientHeight: h } = $("canvas"), span = Math.hypot(...part.high.map((v, i) => v - part.low[i])) || 1;
+  return Math.min(w, h) / span * 0.96 * look.zoom;
+}
+function draw() { if (part && !queued) { queued = true; requestAnimationFrame(paint); } }
+
+function paint() {
+  queued = false;
+  if (!gl || $("canvas").hidden || gl.isContextLost()) return;
+  const canvas = $("canvas"), ratio = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
+  const [right, up, out] = axes(), px = scale(), middle = part.low.map((v, i) => (v + part.high[i]) / 2);
+  const depth = Math.hypot(...part.high.map((v, i) => v - part.low[i])) || 1;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.useProgram(program);
+  gl.uniform3fv(at.low, part.low); gl.uniform1f(at.unit, part.step); gl.uniform3fv(at.middle, middle); gl.uniform1f(at.depth, depth);
+  gl.uniformMatrix3fv(at.turn, false, [0, 1, 2].flatMap((i) => [right[i], up[i], out[i]]));
+  gl.uniform4f(at.fit, 2 * px / w, 2 * px / h, 2 * look.x / w, 2 * look.y / h);
+  let cut = [0, 0, 0, 1e30];
+  if (plane) {                                        // always take away the side the viewer is on
+    const side = out[plane.axis] >= 0 ? 1 : -1;
+    cut = [0, 1, 2].map((i) => i === plane.axis ? side : 0).concat(plane.at * side);
+  }
+  gl.uniform4fv(at.cut, cut);
+  const dark = getComputedStyle(document.documentElement).colorScheme === "dark" || (getComputedStyle(document.documentElement).colorScheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  for (const body of part.bodies) {
+    if (!body.visible) continue;
+    gl.uniform1i(at.kind, 0); gl.uniform1f(at.nearer, 0); gl.uniform3fv(at.color, body.rgb);
+    gl.bindVertexArray(body.faces); gl.drawElements(gl.TRIANGLES, body.triangles * 3, gl.UNSIGNED_INT, 0);
+    if (plane) cap(body);
+    gl.uniform1i(at.kind, 1); gl.uniform1f(at.nearer, 0.0012); gl.uniform3fv(at.color, dark ? [0.05, 0.06, 0.07] : [0.12, 0.14, 0.17]);
+    gl.bindVertexArray(body.outline); gl.drawElements(gl.LINES, body.lines * 2, gl.UNSIGNED_INT, 0);
+  }
+  gl.bindVertexArray(null);
+}
+
+/** Fill the section. Behind the plane, a line of sight that starts inside the body leaves it once more than it enters. */
+function cap(body) {
+  gl.enable(gl.STENCIL_TEST); gl.clear(gl.STENCIL_BUFFER_BIT);
+  gl.disable(gl.DEPTH_TEST); gl.colorMask(false, false, false, false);
+  gl.stencilFunc(gl.ALWAYS, 0, 255);
+  gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP);
+  gl.drawElements(gl.TRIANGLES, body.triangles * 3, gl.UNSIGNED_INT, 0);
+  gl.enable(gl.DEPTH_TEST); gl.colorMask(true, true, true, true);
+  gl.stencilFunc(gl.NOTEQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+  const at0 = (plane.at - part.low[plane.axis]) / part.step, [u, v] = [0, 1, 2].filter((i) => i !== plane.axis);
+  const corner = (a, b) => { const c = [0, 0, 0]; c[plane.axis] = at0; c[u] = a; c[v] = b; return c; };
+  gl.bindVertexArray(sheet.faces); gl.bindBuffer(gl.ARRAY_BUFFER, sheet.corners);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([corner(-9, -9), corner(65600, -9), corner(-9, 65600), corner(65600, 65600)].flat()), gl.DYNAMIC_DRAW);
+  gl.uniform1i(at.kind, 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.disable(gl.STENCIL_TEST);
+}
+
+/* ---------------------------------------------------------------- turning, moving, zooming */
+const held = new Map();
+let before = null;
+const canvas = $("canvas");
+canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+canvas.addEventListener("pointerdown", (event) => { canvas.setPointerCapture(event.pointerId); held.set(event.pointerId, event); before = null; canvas.focus({ preventScroll: true }); });
+for (const gone of ["pointerup", "pointercancel"]) canvas.addEventListener(gone, (event) => { held.delete(event.pointerId); before = null; });
+canvas.addEventListener("pointermove", (event) => {
+  const last = held.get(event.pointerId);
+  if (!last) return;
+  held.set(event.pointerId, event);
+  if (held.size === 2) {
+    const [a, b] = held.values(), now = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, far: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+    if (before) { look.x += now.x - before.x; look.y -= now.y - before.y; zoom(now.far / before.far, now); }
+    before = now;
+  } else if (last.buttons & 6 || event.shiftKey) { look.x += event.clientX - last.clientX; look.y -= event.clientY - last.clientY; }
+  else turnBy(event.clientX - last.clientX, event.clientY - last.clientY);
+  draw();
+});
+// The wheel belongs to the conversation until the part has been clicked.
+canvas.addEventListener("wheel", (event) => {
+  if (document.activeElement !== canvas && !event.ctrlKey) return;
+  event.preventDefault();
+  zoom(Math.exp(-event.deltaY * (event.deltaMode ? 0.05 : 0.0016)), { x: event.clientX, y: event.clientY });
+}, { passive: false });
+canvas.addEventListener("keydown", (event) => {
+  const turns = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[event.key];
+  if (turns) { turnBy(...turns); draw(); } else if (event.key === "+" || event.key === "=") zoom(1.2); else if (event.key === "-") zoom(1 / 1.2); else if (event.key === "0") whole(); else return;
+  event.preventDefault();
+});
+function turnBy(x, y) { look.azimuth = (look.azimuth - x * 0.45) % 360; look.elevation = Math.max(-90, Math.min(90, look.elevation + y * 0.45)); }
+function zoom(by, spot) {
+  const next = Math.max(0.2, Math.min(60, look.zoom * by)), box = canvas.getBoundingClientRect(), grown = next / look.zoom;
+  const x = spot ? spot.x - box.left - box.width / 2 : 0, y = spot ? box.height / 2 - (spot.y - box.top) : 0;
+  look.x = x - (x - look.x) * grown; look.y = y - (y - look.y) * grown; look.zoom = next;
+  draw();
+}
+function whole() { Object.assign(look, { zoom: 1, x: 0, y: 0 }); draw(); }
+$("closer").onclick = () => zoom(1.35); $("farther").onclick = () => zoom(1 / 1.35); $("all").onclick = whole;
+$("full").onclick = async () => {
+  const { mode } = await ask("ui/request-display-mode", { mode: context.displayMode === "fullscreen" ? "inline" : "fullscreen" });
+  context.displayMode = mode; dress({ displayMode: mode });
+};
+
+/* ---------------------------------------------------------------- the controls under it */
+const number = (value) => String(+value.toFixed(3));
+
+function controls() {
+  const box = part.high.map((v, i) => number(+(v - part.low[i]).toFixed(2))).join(" × ");
+  $("name").textContent = part.project;
+  $("size").textContent = `${box} mm, version ${part.rev}`;
+  const wanted = part.bodies.some((b) => b.name === asked.body) ? asked.body : null;
+  $("bodies").replaceChildren(...part.bodies.map((body) => {
+    if (wanted) body.visible = body.name === wanted;
+    const label = document.createElement("label"), check = document.createElement("input"), chip = document.createElement("i");
+    Object.assign(check, { type: "checkbox", checked: body.visible, onchange: () => { body.visible = check.checked; draw(); } });
+    chip.style.background = body.color;
+    label.append(check, chip, body.name);
+    return label;
+  }));
+  $("bodies").hidden = part.bodies.length < 2;
+  const sizes = new Map(part.bodies.flatMap((body) => body.sizes.map((size) => [`${size.name} ${size.value}`, size])));
+  $("list").replaceChildren(...[...sizes.values()].map(({ name, label, value }) => {
+    const row = document.createElement("div"), left = document.createElement("dt"), right = document.createElement("dd");
+    left.textContent = label; left.title = name; right.textContent = number(value);
+    row.append(left, right);
+    return row;
+  }));
+  $("sizes").hidden = !sizes.size;
+  const cut = /^\s*([xyz])\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i.exec(asked.cut ?? "");
+  if (cut) { plane = { axis: "xyz".indexOf(cut[1].toLowerCase()), at: +cut[2] }; $("axis").value = plane.axis; if (!asked.view || asked.view === "sheet") Object.assign(look, [{ azimuth: -30, elevation: 25 }, { azimuth: -60, elevation: 25 }, { azimuth: -60, elevation: 55 }][plane.axis]); }
+  const own = /^(-?\d+(?:\.\d+)?):(-?\d+(?:\.\d+)?)$/.exec(asked.view ?? ""), view = VIEWS[asked.view] ?? (own && [+own[1], +own[2]]);
+  if (view) [look.azimuth, look.elevation] = view;
+  $("turn").hidden = $("tools").hidden = false;
+  $("open").hidden = !host.hostCapabilities?.openLinks;
+  section();
+}
+
+function section() {
+  $("place").hidden = !plane;
+  $("where").textContent = plane ? `${number(+plane.at.toFixed(2))} mm` : "";
+  if (plane) $("place").value = Math.round((plane.at - part.low[plane.axis]) / (part.high[plane.axis] - part.low[plane.axis] || 1) * 1000);
+  draw();
+}
+const along = (axis, share) => part.low[axis] + (part.high[axis] - part.low[axis]) * share;
+$("axis").onchange = () => { const axis = $("axis").value; plane = axis === "" ? null : { axis: +axis, at: along(+axis, 0.5) }; section(); };
+$("place").oninput = () => { plane.at = along(plane.axis, $("place").value / 1000); $("where").textContent = `${number(+plane.at.toFixed(2))} mm`; draw(); };
+$("open").onclick = async () => {
+  const words = $("said");
+  words.hidden = false; words.textContent = "Looking for GaryCAD…";
+  try {
+    const { url } = JSON.parse(await read(`ui://forma/studio/${encodeURIComponent(part.project)}`));
+    if (url) await ask("ui/open-link", { url });
+    words.textContent = url ? "" : "The GaryCAD app is not running on this computer. Start it, then press this again.";
+  } catch (error) { words.textContent = `It could not be opened: ${error.message}`; }
+  words.hidden = !words.textContent;
+};
+
+/* ---------------------------------------------------------------- start */
+new ResizeObserver(() => { draw(); tell("ui/notifications/size-changed", { width: document.documentElement.scrollWidth, height: Math.ceil(document.body.getBoundingClientRect().height) }); }).observe(document.body);
+ask("ui/initialize", { appInfo: { name: "garycad-look", version: "1.0.0" }, appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] }, protocolVersion: "2026-01-26" })
+  .then((result) => { host = result; context = result.hostContext ?? {}; dress(context); tell("ui/notifications/initialized"); }, (error) => say(error.message));
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# The parts library as its own package, because it is 30 times the size of GaryCAD itself.
+# `garycad[parts]` brings it. Build it with `uv build --wheel domains`.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garycad-parts"
+version = "1.0.0"
+description = "2,300 ready STEP parts for garycad: fasteners, bearings, enclosures, electronics, power transmission, stock."
+license = "MIT"
+license-files = ["marine/parts/LICENSE-step.parts.txt"]
+requires-python = ">=3.11"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["marine/parts"]
+exclude = ["marine/parts/3d3d", "marine/parts/manifest.json", "marine/parts/*/manifest.json"]
+sources = { "marine/parts" = "domains/marine/parts" }

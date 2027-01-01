@@ -1,0 +1,80 @@
+{
+  "ip_ratings": {
+    "IP65": {
+      "description": "Dust tight + water jets",
+      "gasket_compression_min_pct": 15,
+      "gasket_compression_max_pct": 25,
+      "groove_tolerance_mm": 0.1,
+      "requires_face_seal": false,
+      "requires_double_seal": false,
+      "test_pressure_bar": 0,
+      "notes": "Standard for deck-mounted electronics enclosures"
+    },
+    "IP67": {
+      "description": "Dust tight + temporary submersion (1m/30min)",
+      "gasket_compression_min_pct": 20,
+      "gasket_compression_max_pct": 30,
+      "groove_tolerance_mm": 0.05,
+      "requires_face_seal": true,
+      "requires_double_seal": false,
+      "test_pressure_bar": 0.1,
+      "notes": "For hardware exposed to waves/spray. Most marine junction boxes."
+    },
+    "IP68": {
+      "description": "Dust tight + continuous submersion",
+      "gasket_compression_min_pct": 25,
+      "gasket_compression_max_pct": 35,
+      "groove_tolerance_mm": 0.05,
+      "requires_face_seal": true,
+      "requires_double_seal": true,
+      "requires_pressure_equalization": true,
+      "test_pressure_bar": 1.0,
+      "notes": "Below-waterline housings, underwater sensors, bilge electronics"
+    }
+  },
+  "groove_geometry": {
+    "rectangular_groove": {
+      "width_formula": "cord_diameter * 1.2 (static) or cord_diameter * 1.05 (dynamic)",
+      "depth_formula": "cord_diameter * (1 - compression_ratio)",
+      "bottom_radius_mm": 0.3,
+      "draft_angle_deg": 0,
+      "surface_finish_ra_um": 3.2
+    },
+    "dovetail_groove": {
+      "use_case": "Molded gaskets that snap into channel",
+      "undercut_angle_deg": 5,
+      "notes": "Not printable in FDM — use rectangular for 3D printed parts"
+    }
+  },
+  "gasket_materials_for_3d_print": {
+    "TPU_95A": {
+      "shore_hardness": "95A",
+      "compression_set_pct": 35,
+      "suitable_ip": ["IP65", "IP67"],
+      "print_settings": {
+        "layer_height_mm": 0.12,
+        "infill_pct": 100,
+        "walls": 4,
+        "speed_mm_s": 25,
+        "notes": "Print gasket separately, press-fit into groove"
+      }
+    },
+    "TPU_85A": {
+      "shore_hardness": "85A",
+      "compression_set_pct": 25,
+      "suitable_ip": ["IP65", "IP67", "IP68"],
+      "print_settings": {
+        "layer_height_mm": 0.12,
+        "infill_pct": 100,
+        "walls": 4,
+        "speed_mm_s": 20,
+        "notes": "Softer, better seal. More difficult to print."
+      }
+    }
+  },
+  "screw_boss_spacing_for_seal": {
+    "IP65": { "max_spacing_mm": 60, "min_screw_size": "M3" },
+    "IP67": { "max_spacing_mm": 45, "min_screw_size": "M3" },
+    "IP68": { "max_spacing_mm": 30, "min_screw_size": "M4" }
+  }
+}

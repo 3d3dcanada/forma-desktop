@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[co]
+node_modules/
+.next/
+out/
+dist/
+*.egg-info/
+.cache/
+.env*
+
+# Parts you make while trying it out
+projects/
+*.gcode
+.*.glb
+.forma-cadgen*
+
+# Made by packaging/build-runtime.sh and by the desktop build
+packaging/runtime/
+packaging/public-domains/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

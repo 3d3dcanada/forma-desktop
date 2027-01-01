@@ -1,0 +1,28 @@
+{
+  "source": "CNC Kitchen + Prusa + Accu + SPIROL specifications",
+  "notes": "Blind holes should be 1mm deeper than insert length. Hole diameters are for PLA/PETG; add 0.1mm for ASA/ABS.",
+  "inserts": [
+    { "size": "M2", "variant": "short", "od_mm": 3.0, "hole_dia_mm": 3.2, "length_mm": 3.0, "min_wall_mm": 2.0 },
+    { "size": "M2", "variant": "standard", "od_mm": 3.0, "hole_dia_mm": 3.2, "length_mm": 4.0, "min_wall_mm": 2.0 },
+    { "size": "M2.5", "variant": "short", "od_mm": 3.5, "hole_dia_mm": 3.6, "length_mm": 3.0, "min_wall_mm": 2.5 },
+    { "size": "M2.5", "variant": "standard", "od_mm": 3.5, "hole_dia_mm": 3.6, "length_mm": 5.7, "min_wall_mm": 2.5 },
+    { "size": "M3", "variant": "short", "od_mm": 4.0, "hole_dia_mm": 4.0, "length_mm": 3.0, "min_wall_mm": 2.5 },
+    { "size": "M3", "variant": "standard", "od_mm": 4.6, "hole_dia_mm": 4.0, "length_mm": 5.7, "min_wall_mm": 3.0 },
+    { "size": "M3", "variant": "long", "od_mm": 4.6, "hole_dia_mm": 4.0, "length_mm": 8.0, "min_wall_mm": 3.0 },
+    { "size": "M4", "variant": "short", "od_mm": 5.6, "hole_dia_mm": 5.6, "length_mm": 4.0, "min_wall_mm": 3.0 },
+    { "size": "M4", "variant": "standard", "od_mm": 5.6, "hole_dia_mm": 5.6, "length_mm": 8.1, "min_wall_mm": 3.5 },
+    { "size": "M4", "variant": "long", "od_mm": 5.6, "hole_dia_mm": 5.6, "length_mm": 12.0, "min_wall_mm": 3.5 },
+    { "size": "M5", "variant": "short", "od_mm": 7.5, "hole_dia_mm": 6.4, "length_mm": 5.8, "min_wall_mm": 3.5 },
+    { "size": "M5", "variant": "standard", "od_mm": 7.5, "hole_dia_mm": 6.4, "length_mm": 9.5, "min_wall_mm": 4.0 },
+    { "size": "M5", "variant": "long", "od_mm": 7.5, "hole_dia_mm": 6.4, "length_mm": 12.0, "min_wall_mm": 4.0 },
+    { "size": "M6", "variant": "short", "od_mm": 9.0, "hole_dia_mm": 8.0, "length_mm": 8.0, "min_wall_mm": 4.5 },
+    { "size": "M6", "variant": "standard", "od_mm": 9.0, "hole_dia_mm": 8.0, "length_mm": 12.7, "min_wall_mm": 4.5 },
+    { "size": "M6", "variant": "long", "od_mm": 9.0, "hole_dia_mm": 8.0, "length_mm": 16.0, "min_wall_mm": 5.0 },
+    { "size": "M8", "variant": "short", "od_mm": 11.0, "hole_dia_mm": 9.7, "length_mm": 10.0, "min_wall_mm": 5.0 },
+    { "size": "M8", "variant": "standard", "od_mm": 11.0, "hole_dia_mm": 9.7, "length_mm": 12.7, "min_wall_mm": 5.5 },
+    { "size": "M8", "variant": "long", "od_mm": 11.0, "hole_dia_mm": 9.7, "length_mm": 16.0, "min_wall_mm": 6.0 },
+    { "size": "M10", "variant": "short", "od_mm": 13.5, "hole_dia_mm": 12.0, "length_mm": 12.0, "min_wall_mm": 6.0 },
+    { "size": "M10", "variant": "standard", "od_mm": 13.5, "hole_dia_mm": 12.0, "length_mm": 16.0, "min_wall_mm": 6.5 },
+    { "size": "M10", "variant": "long", "od_mm": 13.5, "hole_dia_mm": 12.0, "length_mm": 20.0, "min_wall_mm": 7.0 }
+  ]
+}

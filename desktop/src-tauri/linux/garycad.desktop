@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GaryCAD
+Comment={{comment}}
+Exec={{exec}}
+StartupWMClass={{exec}}
+Icon={{icon}}
+Categories={{categories}}
+Keywords=CAD;STEP;STL;3D;FORMA;
+Terminal=false

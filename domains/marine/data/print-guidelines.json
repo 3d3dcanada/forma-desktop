@@ -1,0 +1,46 @@
+{
+  "general_fdm_rules": {
+    "min_wall_thickness_mm": 1.2,
+    "min_feature_size_mm": 0.8,
+    "min_hole_diameter_mm": 2.0,
+    "min_text_height_mm": 6.0,
+    "min_text_depth_mm": 0.6,
+    "overhang_max_deg": 45,
+    "bridge_max_mm": 15,
+    "tolerance_press_fit_mm": -0.1,
+    "tolerance_sliding_fit_mm": 0.2,
+    "tolerance_clearance_mm": 0.4
+  },
+  "marine_specific": {
+    "min_wall_structural_mm": 3.0,
+    "min_wall_enclosure_mm": 2.5,
+    "min_wall_gasket_seat_mm": 3.5,
+    "screw_boss_min_wall_mm": 3.0,
+    "uv_materials": ["ASA", "ASA-GF", "ASA-CF", "TPU"],
+    "below_waterline_materials": ["ASA", "ASA-GF", "PA-CF"],
+    "chemical_resistant_materials": ["PETG", "PA-CF", "PA12"],
+    "flexible_seal_materials": ["TPU", "PA12"]
+  },
+  "orientation_rules": [
+    "Gasket grooves face build plate or face up — never on sidewalls",
+    "Screw bosses along Z axis",
+    "Snap-fits along Z axis (layers perpendicular to flex)",
+    "Sealing surfaces face build plate (smoothest finish)",
+    "Thread bosses along Z axis",
+    "Thin walls oriented to minimize support contact"
+  ],
+  "post_processing": {
+    "sealing_surfaces": "400 grit wet sand",
+    "thread_holes": "Chase with tap after printing",
+    "mating_surfaces": "Check with straight edge, sand high spots",
+    "uv_protection": "ASA needs none. PETG/PA: UV-resistant clear coat",
+    "vapor_smoothing": "Not recommended for marine parts (weakens structure)"
+  },
+  "quality_checks": [
+    "Dimensional check: calipers on critical dimensions",
+    "Gasket groove depth: depth gauge or pin gauge",
+    "Thread engagement: test-thread with actual fastener",
+    "Water test: fill sealed enclosure, invert for 30min (IP65)",
+    "Pull-out test: torque wrench on heat-set inserts (M3: 0.5 Nm min)"
+  ]
+}

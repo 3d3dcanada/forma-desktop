@@ -1,0 +1,19 @@
+{
+  "productName": "garycad",
+  "bundle": {
+    "targets": ["deb"],
+    "resources": {
+      "../../packaging/runtime/x86_64-unknown-linux-gnu/python": "app-runtime/python"
+    },
+    "linux": {
+      "deb": {
+        "provides": ["forma"],
+        "replaces": ["forma"],
+        "conflicts": ["forma"],
+        "desktopTemplate": "linux/garycad.desktop",
+        "postInstallScript": "linux/after-install.sh",
+        "preRemoveScript": "linux/before-remove.sh"
+      }
+    }
+  }
+}

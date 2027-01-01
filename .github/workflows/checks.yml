@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: engine, ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: selfcheck
+            run: .venv/bin/python -m forma_cad.selfcheck && .venv/bin/python -m forma_cad.capabilities --check-mcp
+          - part: tests A to D
+            run: .venv/bin/python -m unittest discover -s forma_cad/tests -t . -p "test_[a-d]*.py"
+          - part: tests E to Z
+            run: .venv/bin/python -m unittest discover -s forma_cad/tests -t . -p "test_[!a-d]*.py"
+          - part: AI apps
+            run: .venv/bin/python -m unittest discover -s nim/tests -t . && .venv/bin/python -m unittest discover -s forma_mcp/tests -t .
+    env:
+      GARY_CORPUS: "0"
+      GARY_TELEMETRY_HARD_DISABLE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-lock-linux.txt
+          .venv/bin/python -m pip install -r requirements-dev.txt
+          python -m pip install uv   # the test of the wheels builds them with it
+          rm -f .venv/lib/python3.12/site-packages/cad.pth
+      - run: ${{ matrix.run }}
+
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run export

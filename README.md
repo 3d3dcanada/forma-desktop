@@ -2,6 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/3d3dcanada/forma-desktop)](https://github.com/3d3dcanada/forma-desktop/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/3d3dcanada/forma-desktop/total)](https://github.com/3d3dcanada/forma-desktop/releases)
+[![Checks](https://github.com/3d3dcanada/forma-desktop/actions/workflows/checks.yml/badge.svg)](https://github.com/3d3dcanada/forma-desktop/actions/workflows/checks.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](LICENSE)
 
 ![A phone stand in GaryCAD, with one edge picked to be rounded](media/garycad.webp)
@@ -45,6 +46,37 @@ GaryCAD opens the parts and settings you already have. On Windows and Mac, FORMA
 you remove it. If the Windows uninstaller offers to delete the application data, leave that unticked:
 GaryCAD keeps your parts in the same place.
 
+## Use It From Your AI App
+
+GaryCAD can also work inside Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf, Goose or Gemini CLI.
+Your AI draws the part, and GaryCAD builds it, measures it and sends back a picture. Get [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
+
+```sh
+git clone https://github.com/3d3dcanada/forma-desktop.git garycad
+cd garycad
+uvx --from . garycad setup
+```
+
+It asks which of your AI apps should have GaryCAD and shows what it writes. [The full guide](docs/FOR-AGENTS.md) has an example from start to finish and the limits.
+
+## Build It From Source
+
+All of GaryCAD's source is here. [INSTALL.md](INSTALL.md) has the steps to run it and the checks; [packaging](packaging/README.md) has the steps for an installer.
+
+| Folder | What is in it |
+|---|---|
+| `forma_cad/` | The engine: shapes, edits, history, files in and out, print checks |
+| `studio/` | The screen you work in |
+| `desktop/`, `packaging/` | The app's window and its installers |
+| `forma_mcp/`, `garycad/`, `skills-garycad/` | The tools an AI app uses |
+| `nim/` | Writing a part from words, with the AI you choose |
+| `overlay/` | Engineering drawings, printers and mould tools |
+| `domains/` | 2,295 ready parts, size tables, threads and gears |
+| `packages/`, `skills/` | Code by others that GaryCAD is built on ([VENDOR.md](VENDOR.md)) |
+
+Some folders keep the name FORMA, because people's own scripts and settings use it.
+The version in the browser adds 3D3D's sign-in and credits, and that part is not here.
+
 ## Provenance and credit
 
 Much of GaryCAD builds on excellent open-source work. The vision and direction come from 3D3D:
@@ -69,4 +101,4 @@ Fixes and ideas are welcome. [How to send one](https://github.com/3d3dcanada/.gi
 ## Licence
 
 GaryCAD is free software under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0).
-The open-source projects it builds on keep their own licences, listed above.
+The open-source projects it builds on keep their own licences: [THIRD-PARTY.md](THIRD-PARTY.md) names each one.

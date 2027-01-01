@@ -1,0 +1,41 @@
+{
+  "wire_gauge_12v_3pct_drop": {
+    "description": "AWG wire size for 12V DC systems, 3% voltage drop, tinned copper, round trip length",
+    "by_amps": {
+      "5":  { "5ft": 18, "10ft": 16, "15ft": 14, "20ft": 14, "25ft": 12, "30ft": 12 },
+      "10": { "5ft": 16, "10ft": 14, "15ft": 12, "20ft": 10, "25ft": 10, "30ft": 8 },
+      "15": { "5ft": 14, "10ft": 12, "15ft": 10, "20ft": 10, "25ft": 8, "30ft": 8 },
+      "20": { "5ft": 12, "10ft": 10, "15ft": 10, "20ft": 8, "25ft": 8, "30ft": 6 },
+      "25": { "5ft": 12, "10ft": 10, "15ft": 8, "20ft": 8, "25ft": 6, "30ft": 6 },
+      "30": { "5ft": 10, "10ft": 8, "15ft": 8, "20ft": 6, "25ft": 6, "30ft": 4 },
+      "40": { "5ft": 10, "10ft": 8, "15ft": 6, "20ft": 6, "25ft": 4, "30ft": 4 },
+      "50": { "5ft": 8, "10ft": 6, "15ft": 6, "20ft": 4, "25ft": 4, "30ft": 2 }
+    }
+  },
+  "wire_specs_by_awg": [
+    { "awg": 18, "od_mm": 2.8, "ampacity_engine": 20, "ampacity_outside": 10 },
+    { "awg": 16, "od_mm": 3.2, "ampacity_engine": 25, "ampacity_outside": 15 },
+    { "awg": 14, "od_mm": 3.8, "ampacity_engine": 35, "ampacity_outside": 20 },
+    { "awg": 12, "od_mm": 4.5, "ampacity_engine": 45, "ampacity_outside": 25 },
+    { "awg": 10, "od_mm": 5.3, "ampacity_engine": 60, "ampacity_outside": 40 },
+    { "awg": 8, "od_mm": 6.8, "ampacity_engine": 80, "ampacity_outside": 55 },
+    { "awg": 6, "od_mm": 8.5, "ampacity_engine": 120, "ampacity_outside": 75 },
+    { "awg": 4, "od_mm": 10.2, "ampacity_engine": 160, "ampacity_outside": 100 },
+    { "awg": 2, "od_mm": 12.5, "ampacity_engine": 210, "ampacity_outside": 130 },
+    { "awg": "1/0", "od_mm": 14.5, "ampacity_engine": 285, "ampacity_outside": 175 }
+  ],
+  "conduit_sizing": {
+    "rule": "Total wire cross-section should not exceed 40% of conduit internal area",
+    "common_conduit_id_mm": [10, 13, 16, 20, 25, 32, 40, 50]
+  },
+  "terminal_types": [
+    "ring terminal (preferred for marine — vibration-proof)",
+    "butt splice (heat-shrink marine grade)",
+    "blade terminal (only in protected panels)",
+    "bus bar connection"
+  ],
+  "standards": {
+    "ABYC": "American Boat and Yacht Council E-11",
+    "notes": "All marine wire must be tinned copper, stranded. Never use solid core wire on boats."
+  }
+}

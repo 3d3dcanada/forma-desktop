@@ -1,0 +1,752 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_types",
+      "description": "Catalogue of every primitive and modifier the scene model builds, with exact parameter names, units and defaults.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_add",
+      "description": "Add one primitive (box, cylinder, ...) or modifier to a project's parametric scene and return the measured result.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          },
+          "type": {
+            "type": "string",
+            "description": "Primitive or modifier type (see scene_types)"
+          },
+          "params": {
+            "type": "string",
+            "description": "JSON object of parameters in mm",
+            "default": "{}"
+          },
+          "mode": {
+            "type": "string",
+            "description": "add | cut | intersect",
+            "default": "add"
+          },
+          "transform": {
+            "type": "string",
+            "description": "JSON object: pos / rot / scale / mirror",
+            "default": "{}"
+          },
+          "target": {
+            "type": "string",
+            "description": "JSON object: modifier target selector",
+            "default": ""
+          }
+        },
+        "required": [
+          "project",
+          "type"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_update",
+      "description": "Change one feature's params, transform, mode or name; the part rebuilds with later features attached.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          },
+          "feature_id": {
+            "type": "string",
+            "description": "Feature id"
+          },
+          "params": {
+            "type": "string",
+            "description": "JSON object of parameter changes",
+            "default": ""
+          },
+          "transform": {
+            "type": "string",
+            "description": "JSON object of transform changes",
+            "default": ""
+          },
+          "mode": {
+            "type": "string",
+            "description": "add | cut | intersect",
+            "default": ""
+          },
+          "name": {
+            "type": "string",
+            "description": "Feature label",
+            "default": ""
+          }
+        },
+        "required": [
+          "project",
+          "feature_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_delete",
+      "description": "Remove a feature and rebuild.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          },
+          "feature_id": {
+            "type": "string",
+            "description": "Feature id"
+          }
+        },
+        "required": [
+          "project",
+          "feature_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_undo",
+      "description": "Undo the last scene operation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_redo",
+      "description": "Redo the last undone scene operation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_scene_state",
+      "description": "Read a project's scene: features, faces, edges, bbox, a face list for targets, measured size and volume, STEP path.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name under projects/"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_generate",
+      "description": "Generate a STEP file from build123d Python code or a natural language description.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Python source filename (e.g. box.py)"
+          },
+          "code": {
+            "type": "string",
+            "description": "build123d Python defining gen_step(), or a mesh source defining gen_mesh()"
+          },
+          "description": {
+            "type": "string",
+            "description": "Natural language part description"
+          },
+          "output": {
+            "type": "string",
+            "description": "Custom STEP output path"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Codegen provider override"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model override"
+          },
+          "expected": {
+            "type": "string",
+            "description": "Target from the spec as JSON: {\"bbox\":[x,y,z],\"volume\":mm3,\"relief\":{...},\"min_wall\":{...}}; the part is measured against it"
+          },
+          "timeout_s": {
+            "type": "integer",
+            "description": "Seconds the build may take",
+            "default": 120,
+            "minimum": 10,
+            "maximum": 3600
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_inspect",
+      "description": "Run geometric inspection on a STEP file: bounding box, volume, area, face/edge counts, reference planes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "step_path": {
+            "type": "string",
+            "description": "Absolute path to STEP file"
+          }
+        },
+        "required": [
+          "step_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_inspect_diff",
+      "description": "Compare two STEP files and report geometric differences.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "left_step": {
+            "type": "string",
+            "description": "Absolute path to before STEP"
+          },
+          "right_step": {
+            "type": "string",
+            "description": "Absolute path to after STEP"
+          }
+        },
+        "required": [
+          "left_step",
+          "right_step"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_blueprint",
+      "description": "Generate an ASME engineering drawing (DXF + PDF) from a STEP file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "step_path": {
+            "type": "string",
+            "description": "Path to STEP file"
+          },
+          "output_dxf": {
+            "type": "string",
+            "description": "Output DXF path"
+          },
+          "views": {
+            "type": "string",
+            "description": "Comma-separated views",
+            "default": "front,top,right,iso"
+          },
+          "sheet": {
+            "type": "string",
+            "description": "Sheet size",
+            "default": "A3"
+          },
+          "material": {
+            "type": "string",
+            "description": "Material for title block",
+            "default": "ASA"
+          },
+          "title": {
+            "type": "string",
+            "description": "Drawing title"
+          },
+          "section": {
+            "type": "string",
+            "description": "Section plane spec (e.g. z=10)"
+          },
+          "pdf": {
+            "type": "boolean",
+            "description": "Export PDF",
+            "default": true
+          }
+        },
+        "required": [
+          "step_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_render",
+      "description": "Render a PNG snapshot of a STEP file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "step_path": {
+            "type": "string",
+            "description": "Path to STEP file"
+          },
+          "camera": {
+            "type": "string",
+            "description": "Camera preset (iso, front, top, right, ...)",
+            "default": "iso"
+          },
+          "preset": {
+            "type": "string",
+            "description": "Render style (solid, technical, clay, ...)",
+            "default": "solid"
+          },
+          "views": {
+            "type": "string",
+            "description": "One image (\"iso\") or a four-view sheet (\"sheet\")",
+            "default": "iso"
+          }
+        },
+        "required": [
+          "step_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_lint",
+      "description": "Check a STEP or mesh for coincident faces, bodies below the floor, and walls under the nozzle limit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to a STEP or mesh file"
+          },
+          "eps": {
+            "type": "number",
+            "description": "Coincidence tolerance",
+            "default": 0.05,
+            "minimum": 0.0
+          },
+          "min_wall_mm": {
+            "type": "number",
+            "description": "Wall limit; 0 skips the check",
+            "default": 0.8,
+            "minimum": 0.0
+          },
+          "floor": {
+            "type": "number",
+            "description": "Deck plane; a body below it is a finding",
+            "default": 0.0
+          },
+          "samples": {
+            "type": "integer",
+            "description": "Ray samples for the wall check",
+            "default": 2000,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_min_wall",
+      "description": "Measure wall thickness around a point by ray cast: min, p05, median, and where the thinnest readings are.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to a STEP or mesh file"
+          },
+          "around": {
+            "type": "string",
+            "description": "\"x,y,z\" in mm; blank measures the whole part",
+            "default": ""
+          },
+          "dia": {
+            "type": "number",
+            "description": "Diameter of the sampled sphere",
+            "default": 20.0,
+            "minimum": 0.1
+          },
+          "samples": {
+            "type": "integer",
+            "description": "Ray samples",
+            "default": 2000,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_dfm",
+      "description": "Check manufacturability in mm/mm3 for FDM, sheet metal, CNC or injection molding; report automated and manual coverage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to STEP or mesh"
+          },
+          "process": {
+            "type": "string",
+            "description": "fdm|sheet_metal|cnc|injection_molding",
+            "default": "fdm"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_lookup",
+      "description": "Query GaryCAD's marine engineering reference databases (materials, fasteners, gaskets, etc.).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Database category"
+          },
+          "query": {
+            "type": "string",
+            "description": "Search term"
+          },
+          "fastener_type": {
+            "type": "string",
+            "description": "Filter for fastener category (hex, countersunk, pan, nut, washer, nyloc)"
+          },
+          "variant": {
+            "type": "string",
+            "description": "Filter for insert variant (short, standard, long)"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_parts_search",
+      "description": "Search the step.parts catalog for standard CAD parts (screws, nuts, bearings, etc.).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          },
+          "category": {
+            "type": "string",
+            "description": "Filter by category"
+          },
+          "family": {
+            "type": "string",
+            "description": "Filter by family (e.g. socket-head-cap-screw)"
+          },
+          "standard": {
+            "type": "string",
+            "description": "Filter by standard (e.g. ISO 4762)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_parts_download",
+      "description": "Download a STEP file from the step.parts catalog.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query to find and download"
+          },
+          "part_id": {
+            "type": "string",
+            "description": "Specific part ID from search results"
+          },
+          "out_dir": {
+            "type": "string",
+            "description": "Download directory",
+            "default": ""
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_pipeline",
+      "description": "Run the full GaryCAD pipeline: generate STEP -> inspect -> blueprint -> optional slice.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Source filename"
+          },
+          "code": {
+            "type": "string",
+            "description": "build123d Python source"
+          },
+          "description": {
+            "type": "string",
+            "description": "Natural language description for NIM codegen"
+          },
+          "material": {
+            "type": "string",
+            "description": "Material",
+            "default": "ASA"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_project_list",
+      "description": "List all GaryCAD projects and their contents.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_project_create",
+      "description": "Create a new GaryCAD project with directory structure and SPEC.md template.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name (kebab-case)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Short description"
+          },
+          "material": {
+            "type": "string",
+            "description": "Default material",
+            "default": "ASA"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_printer_status",
+      "description": "Get Prusa Core ONE L printer status (state, temperatures, current job).",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_printer_slice",
+      "description": "Slice an STL/3MF file to gcode with material-matched print profile.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "input_path": {
+            "type": "string",
+            "description": "Path to STL or 3MF"
+          },
+          "material": {
+            "type": "string",
+            "description": "Material profile",
+            "default": "ASA"
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Output gcode path"
+          }
+        },
+        "required": [
+          "input_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_printer_upload",
+      "description": "Upload a gcode file to the Prusa Core ONE L printer.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filepath": {
+            "type": "string",
+            "description": "Path to gcode file"
+          }
+        },
+        "required": [
+          "filepath"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_printer_print",
+      "description": "Start printing a gcode file already on the printer.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Gcode filename on printer"
+          }
+        },
+        "required": [
+          "filename"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_provider_status",
+      "description": "Show code-generation provider status (NVIDIA NIM / Ollama / OpenAI-compatible).",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gary_set_key",
+      "description": "Persist a codegen config value (API key, provider, model) to ~/.config/3d3d/forma.env.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Config key name (e.g. NVIDIA_API_KEY)"
+          },
+          "value": {
+            "type": "string",
+            "description": "Value to store"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    }
+  }
+]

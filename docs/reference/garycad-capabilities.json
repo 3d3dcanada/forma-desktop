@@ -1,0 +1,5182 @@
+{
+  "contractVersion": "1.0.0",
+  "primitives": [
+    "airfoil",
+    "box",
+    "cone",
+    "connector",
+    "cylinder",
+    "flap",
+    "grommet",
+    "group",
+    "half_sphere",
+    "hole",
+    "import",
+    "light_bezel",
+    "loft",
+    "mesh",
+    "mounting_hole",
+    "ogive",
+    "prism",
+    "pyramid",
+    "revolve",
+    "rounded_box",
+    "script",
+    "sketch",
+    "slot",
+    "sphere",
+    "sweep",
+    "teardrop",
+    "text",
+    "torpedo",
+    "torus",
+    "tube",
+    "wedge"
+  ],
+  "modifiers": [
+    "chamfer",
+    "circular_pattern",
+    "draft",
+    "fill",
+    "fillet",
+    "hollow",
+    "lighten",
+    "linear_pattern",
+    "mend",
+    "mirror",
+    "pushpull",
+    "reshape",
+    "resize",
+    "shell",
+    "trim",
+    "without"
+  ],
+  "capabilities": [
+    {
+      "name": "add_airfoil",
+      "description": "Add a airfoil primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "chord",
+          "type": "number",
+          "description": "Chord",
+          "units": "mm",
+          "default": 60.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "span",
+          "type": "number",
+          "description": "Span",
+          "units": "mm",
+          "default": 100.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "thickness_pct",
+          "type": "number",
+          "description": "Thickness % (NACA xxTT)",
+          "units": "%",
+          "default": 12.0,
+          "minimum": 1.0,
+          "maximum": 40.0,
+          "required": false
+        },
+        {
+          "name": "camber_pct",
+          "type": "number",
+          "description": "Camber % (0 = symmetric)",
+          "units": "%",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 9.0,
+          "required": false
+        },
+        {
+          "name": "camber_pos_pct",
+          "type": "number",
+          "description": "Camber position %",
+          "units": "%",
+          "default": 40.0,
+          "minimum": 10.0,
+          "maximum": 90.0,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "airfoil",
+            "params": {
+              "chord": 60.0,
+              "span": 100.0,
+              "thickness_pct": 12.0,
+              "camber_pct": 0.0,
+              "camber_pos_pct": 40.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_box",
+      "description": "Add a box primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "array",
+          "description": "Length, width, height (X, Y, Z). Or give length, width and height by name",
+          "units": "mm",
+          "default": [
+            10,
+            10,
+            10
+          ],
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "box",
+            "params": {
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_cone",
+      "description": "Add a cone primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "radius1",
+          "type": "number",
+          "description": "Bottom radius",
+          "units": "mm",
+          "default": 5,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "radius2",
+          "type": "number",
+          "description": "Top radius",
+          "units": "mm",
+          "default": 0,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "cone",
+            "params": {
+              "radius1": 5,
+              "radius2": 0,
+              "height": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_connector",
+      "description": "Add a connector primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": "Tenon width",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "description": "Tenon depth",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Tenon height above the seam",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "description": "Socket-side press-fit clearance",
+          "units": "mm",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "fillet_r",
+          "type": "number",
+          "description": "Corner fillet radius, at most half the shorter side",
+          "units": "mm",
+          "default": 1.5,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "socket",
+          "type": "boolean",
+          "description": "Make the mating pocket (use in cut mode) instead of the peg",
+          "units": "",
+          "default": false,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "description": "'socket' also selects a socket",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "connector",
+            "params": {
+              "width": 10,
+              "depth": 8,
+              "height": 8,
+              "clearance": 0.2,
+              "fillet_r": 1.5,
+              "socket": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_cylinder",
+      "description": "Add a cylinder primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Radius. Or give diameter",
+          "units": "mm",
+          "default": 5,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "cylinder",
+            "params": {
+              "radius": 5,
+              "height": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_flap",
+      "description": "Add a flap primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": "Flap length",
+          "units": "mm",
+          "default": 25,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": "Flap width",
+          "units": "mm",
+          "default": 15,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Flap thickness",
+          "units": "mm",
+          "default": 3,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "hole_d",
+          "type": "number",
+          "description": "Mounting hole diameter",
+          "units": "mm",
+          "default": 4.2,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "description": "Hole clearance tolerance",
+          "units": "mm",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "fillet_r",
+          "type": "number",
+          "description": "Corner fillet radius, at most half the shorter side",
+          "units": "mm",
+          "default": 3,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "flap",
+            "params": {
+              "length": 25,
+              "width": 15,
+              "height": 3,
+              "hole_d": 4.2,
+              "clearance": 0.2,
+              "fillet_r": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_grommet",
+      "description": "Add a grommet primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "number",
+          "description": "Bore \u00d8 (through-hole)",
+          "units": "mm",
+          "default": 23.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "gd",
+          "type": "number",
+          "description": "Neck \u00d8 (panel hole)",
+          "units": "mm",
+          "default": 30.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "od_inner",
+          "type": "number",
+          "description": "Inner flange \u00d8",
+          "units": "mm",
+          "default": 35.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "od",
+          "type": "number",
+          "description": "Outer flange \u00d8 (flat)",
+          "units": "mm",
+          "default": 38.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "flange_thickness",
+          "type": "number",
+          "description": "Flange thickness",
+          "units": "mm",
+          "default": 3.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "gw",
+          "type": "number",
+          "description": "Neck length (panel thick)",
+          "units": "mm",
+          "default": 6.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "rib_count",
+          "type": "integer",
+          "description": "Bore wall ribs",
+          "units": "",
+          "default": 0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "rib_height",
+          "type": "number",
+          "description": "Rib depth",
+          "units": "mm",
+          "default": 0.8,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "rib_width",
+          "type": "number",
+          "description": "Rib width",
+          "units": "mm",
+          "default": 1.2,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "web_count",
+          "type": "integer",
+          "description": "Fingers (0=none, 3=\u229b)",
+          "units": "",
+          "default": 3,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "web_width",
+          "type": "number",
+          "description": "Finger width",
+          "units": "mm",
+          "default": 1.2,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "web_thickness",
+          "type": "number",
+          "description": "Finger thickness",
+          "units": "mm",
+          "default": 1.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cap_bottom",
+          "type": "integer",
+          "description": "Close outer end",
+          "units": "",
+          "default": 0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cap_top",
+          "type": "integer",
+          "description": "Close inner end",
+          "units": "",
+          "default": 0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cap_thickness",
+          "type": "number",
+          "description": "End cap thickness",
+          "units": "mm",
+          "default": 1.5,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "grommet",
+            "params": {
+              "id": 23.0,
+              "gd": 30.0,
+              "od_inner": 35.0,
+              "od": 38.0,
+              "flange_thickness": 3.0,
+              "gw": 6.0,
+              "rib_count": 0,
+              "rib_height": 0.8,
+              "rib_width": 1.2,
+              "web_count": 3,
+              "web_width": 1.2,
+              "web_thickness": 1.0,
+              "cap_bottom": 0,
+              "cap_top": 0,
+              "cap_thickness": 1.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_half_sphere",
+      "description": "Add a half_sphere primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Upper hemisphere radius",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "half_sphere",
+            "params": {
+              "radius": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_hole",
+      "description": "Add a hole primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "plain, counterbore, countersink, tapped or insert",
+          "units": "",
+          "default": "plain",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "diameter",
+          "type": "number",
+          "description": "Diameter of the bore",
+          "units": "mm",
+          "default": 3.4,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "description": "Depth from the face; 0 goes through the whole body",
+          "units": "mm",
+          "default": 0,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cb_diameter",
+          "type": "number",
+          "description": "Counterbore diameter; 1.8 x the bore when left out",
+          "units": "mm",
+          "default": null,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cb_depth",
+          "type": "number",
+          "description": "Counterbore depth; the bore diameter when left out",
+          "units": "mm",
+          "default": null,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cs_diameter",
+          "type": "number",
+          "description": "Countersink diameter at the face; 2 x the bore when left out",
+          "units": "mm",
+          "default": null,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cs_angle",
+          "type": "number",
+          "description": "Countersink angle, tip to tip",
+          "units": "deg",
+          "default": 90,
+          "minimum": 30,
+          "maximum": 150,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "description": "The screw it is for, such as M3. A label: it changes no geometry",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "cut",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "hole",
+            "params": {
+              "kind": "plain",
+              "diameter": 3.4,
+              "depth": 0,
+              "cs_angle": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_light_bezel",
+      "description": "Add a light_bezel primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "outer_base_d",
+          "type": "number",
+          "description": "Outer \u00d8 at rim",
+          "units": "mm",
+          "default": 84.0,
+          "minimum": 10.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "outer_top_d",
+          "type": "number",
+          "description": "Outer \u00d8 at top",
+          "units": "mm",
+          "default": 82.0,
+          "minimum": 10.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height",
+          "units": "mm",
+          "default": 12.0,
+          "minimum": 3.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "wall",
+          "type": "number",
+          "description": "Wall thickness",
+          "units": "mm",
+          "default": 2.0,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "bore_d",
+          "type": "number",
+          "description": "Bore \u00d8 (opening)",
+          "units": "mm",
+          "default": 50.8,
+          "minimum": 5.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "bevel",
+          "type": "number",
+          "description": "Top edge bevel",
+          "units": "mm",
+          "default": 1.5,
+          "minimum": 0.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_style",
+          "type": "string",
+          "description": "Nub style",
+          "units": "",
+          "default": "cone",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_count",
+          "type": "integer",
+          "description": "Nub count",
+          "units": "",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 12,
+          "required": false
+        },
+        {
+          "name": "nub_d",
+          "type": "number",
+          "description": "Nub size (top-to-bottom)",
+          "units": "mm",
+          "default": 5.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_protrusion",
+          "type": "number",
+          "description": "Nub protrusion",
+          "units": "mm",
+          "default": 2.5,
+          "minimum": 0.2,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_len",
+          "type": "number",
+          "description": "Nub length (oval/tab)",
+          "units": "mm",
+          "default": 6.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_z",
+          "type": "number",
+          "description": "Nub height from rim",
+          "units": "mm",
+          "default": 3.0,
+          "minimum": 0.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nub_start_deg",
+          "type": "number",
+          "description": "First nub angle",
+          "units": "deg",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 360.0,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "light_bezel",
+            "params": {
+              "outer_base_d": 84.0,
+              "outer_top_d": 82.0,
+              "height": 12.0,
+              "wall": 2.0,
+              "bore_d": 50.8,
+              "bevel": 1.5,
+              "nub_style": "cone",
+              "nub_count": 3,
+              "nub_d": 5.0,
+              "nub_protrusion": 2.5,
+              "nub_len": 6.0,
+              "nub_z": 3.0,
+              "nub_start_deg": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_loft",
+      "description": "Add a loft primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "sections",
+          "type": "array",
+          "description": "Outlines from one end to the other, each a list of points [[x,y,z],...] or {plane, profile} as a sketch has them",
+          "units": "mm",
+          "default": [
+            [
+              [
+                -10,
+                -10,
+                0
+              ],
+              [
+                10,
+                -10,
+                0
+              ],
+              [
+                10,
+                10,
+                0
+              ],
+              [
+                -10,
+                10,
+                0
+              ]
+            ],
+            [
+              [
+                -5,
+                -5,
+                20
+              ],
+              [
+                5,
+                -5,
+                20
+              ],
+              [
+                5,
+                5,
+                20
+              ],
+              [
+                -5,
+                5,
+                20
+              ]
+            ]
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "ruled",
+          "type": "boolean",
+          "description": "Ruled surfaces between sections",
+          "units": "",
+          "default": false,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "loft",
+            "params": {
+              "sections": [
+                [
+                  [
+                    -10,
+                    -10,
+                    0
+                  ],
+                  [
+                    10,
+                    -10,
+                    0
+                  ],
+                  [
+                    10,
+                    10,
+                    0
+                  ],
+                  [
+                    -10,
+                    10,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    -5,
+                    -5,
+                    20
+                  ],
+                  [
+                    5,
+                    -5,
+                    20
+                  ],
+                  [
+                    5,
+                    5,
+                    20
+                  ],
+                  [
+                    -5,
+                    5,
+                    20
+                  ]
+                ]
+              ],
+              "ruled": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_mesh",
+      "description": "Add a mesh primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "A mesh file that was brought into the project, under imports/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "hash",
+          "type": "string",
+          "description": "SHA-256 of the file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "mesh",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "add_mounting_hole",
+      "description": "Add a mounting_hole primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Hole radius",
+          "units": "mm",
+          "default": 2.2,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Hole depth/height",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "description": "Tolerance clearance",
+          "units": "mm",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cb_radius",
+          "type": "number",
+          "description": "Counterbore radius",
+          "units": "mm",
+          "default": 4.5,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "cb_depth",
+          "type": "number",
+          "description": "Counterbore depth",
+          "units": "mm",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "mounting_hole",
+            "params": {
+              "radius": 2.2,
+              "height": 10,
+              "clearance": 0.2,
+              "cb_radius": 4.5,
+              "cb_depth": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_ogive",
+      "description": "Add a ogive primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": "Length",
+          "units": "mm",
+          "default": 40.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "base_diameter",
+          "type": "number",
+          "description": "Base \u00d8",
+          "units": "mm",
+          "default": 20.0,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "ogive",
+            "params": {
+              "length": 40.0,
+              "base_diameter": 20.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_prism",
+      "description": "Add a prism primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "sides",
+          "type": "integer",
+          "description": "Number of sides",
+          "units": "",
+          "default": 6,
+          "minimum": 3,
+          "maximum": 128,
+          "required": false
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Circumscribed radius",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "prism",
+            "params": {
+              "sides": 6,
+              "radius": 8,
+              "height": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_pyramid",
+      "description": "Add a pyramid primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "array",
+          "description": "Base X/Y and height",
+          "units": "mm",
+          "default": [
+            20,
+            20,
+            20
+          ],
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "sides",
+          "type": "integer",
+          "description": "Base sides",
+          "units": "",
+          "default": 4,
+          "minimum": 3,
+          "maximum": 128,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "pyramid",
+            "params": {
+              "size": [
+                20,
+                20,
+                20
+              ],
+              "sides": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_revolve",
+      "description": "Add a revolve primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "points",
+          "type": "array",
+          "description": "Radial profile points [[radius,z],...]",
+          "units": "mm",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Revolve angle in degrees",
+          "units": "deg",
+          "default": 360,
+          "minimum": 1,
+          "maximum": 360,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "revolve",
+            "params": {
+              "angle": 360
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_rounded_box",
+      "description": "Add a rounded_box primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "array",
+          "description": "Width, depth, height",
+          "units": "mm",
+          "default": [
+            20,
+            20,
+            10
+          ],
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Corner radius",
+          "units": "mm",
+          "default": 3,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "rounded_box",
+            "params": {
+              "size": [
+                20,
+                20,
+                10
+              ],
+              "radius": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_sketch",
+      "description": "Add a sketch primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "profile",
+          "type": "array",
+          "description": "2D profile (points or arc commands)",
+          "units": "mm",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "profiles",
+          "type": "array",
+          "description": "Several closed loops [[[x,y],...],...]; nested by containment: even depth = material, odd depth = hole; loops apart = separate solids",
+          "units": "mm",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "Operation: extrude or revolve",
+          "units": "",
+          "default": "extrude",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "description": "Extrude distance",
+          "units": "mm",
+          "default": 10.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Revolve angle",
+          "units": "deg",
+          "default": 360.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "plane",
+          "type": "dict|string",
+          "description": "Sketch plane (XY default) or dict with origin+normal",
+          "units": "",
+          "default": "XY",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "until",
+          "type": "dict",
+          "description": "Where the extrusion ends, instead of square: {origin, normal} in the same place as `plane`. The side the normal points to stays; give an amount that reaches past it",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "sketch",
+            "params": {
+              "profile": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  30,
+                  0
+                ],
+                [
+                  30,
+                  20
+                ],
+                [
+                  0,
+                  20
+                ]
+              ],
+              "op": "extrude",
+              "amount": 10.0,
+              "angle": 360.0,
+              "plane": "XY"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_slot",
+      "description": "Add a slot primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": "Slot length",
+          "units": "mm",
+          "default": 24,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": "Slot width",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Slot height",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "slot",
+            "params": {
+              "length": 24,
+              "width": 10,
+              "height": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_sphere",
+      "description": "Add a sphere primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Radius",
+          "units": "mm",
+          "default": 5,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "sphere",
+            "params": {
+              "radius": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_sweep",
+      "description": "Add a sweep primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "profile",
+          "type": "dict|array",
+          "description": "What goes along the path: points [[x,y,z],...], or {plane, profiles} as a sketch has them",
+          "units": "mm",
+          "default": [
+            [
+              -2,
+              -2,
+              0
+            ],
+            [
+              2,
+              -2,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              -2,
+              2,
+              0
+            ]
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "dict|array",
+          "description": "The way it goes: points [[x,y,z],...], or {plane, profile} with an open outline; closed: true brings it back to its start",
+          "units": "mm",
+          "default": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              15
+            ],
+            [
+              10,
+              0,
+              25
+            ]
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "corner",
+          "type": "string",
+          "description": "What happens where the path turns a corner: sharp or round",
+          "units": "",
+          "default": "sharp",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "sweep",
+            "params": {
+              "profile": [
+                [
+                  -2,
+                  -2,
+                  0
+                ],
+                [
+                  2,
+                  -2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  -2,
+                  2,
+                  0
+                ]
+              ],
+              "path": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  15
+                ],
+                [
+                  10,
+                  0,
+                  25
+                ]
+              ],
+              "corner": "sharp"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_teardrop",
+      "description": "Add a teardrop primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": "Length",
+          "units": "mm",
+          "default": 50.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "max_diameter",
+          "type": "number",
+          "description": "Max \u00d8",
+          "units": "mm",
+          "default": 22.0,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nose_fraction",
+          "type": "number",
+          "description": "Nose fraction (0.1-0.6)",
+          "units": "",
+          "default": 0.35,
+          "minimum": 0.1,
+          "maximum": 0.6,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "teardrop",
+            "params": {
+              "length": 50.0,
+              "max_diameter": 22.0,
+              "nose_fraction": 0.35
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_text",
+      "description": "Add a text primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What it says. A line break starts a new line",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "letter_height",
+          "type": "number",
+          "description": "Height of a capital letter",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "description": "How far the letters stand out of the face at the origin, or with mode cut how deep they go in",
+          "units": "mm",
+          "default": 0.6,
+          "minimum": 0.05,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "font",
+          "type": "string",
+          "description": "plain, stencil (for cutting right through), slab, mono or script",
+          "units": "",
+          "default": "plain",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "string",
+          "description": "left, center or right, for more than one line",
+          "units": "",
+          "default": "center",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "text",
+            "params": {
+              "text": "GaryCAD",
+              "letter_height": 8,
+              "depth": 0.6,
+              "font": "plain",
+              "align": "center"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_torpedo",
+      "description": "Add a torpedo primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": "Length",
+          "units": "mm",
+          "default": 60.0,
+          "minimum": 1.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "max_diameter",
+          "type": "number",
+          "description": "Max \u00d8",
+          "units": "mm",
+          "default": 20.0,
+          "minimum": 0.5,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "nose_fraction",
+          "type": "number",
+          "description": "Nose fraction (0-0.5)",
+          "units": "",
+          "default": 0.3,
+          "minimum": 0.05,
+          "maximum": 0.5,
+          "required": false
+        },
+        {
+          "name": "tail_fraction",
+          "type": "number",
+          "description": "Tail fraction (0-0.5)",
+          "units": "",
+          "default": 0.3,
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "required": false
+        },
+        {
+          "name": "tail_diameter",
+          "type": "number",
+          "description": "Tail \u00d8 (0 = point)",
+          "units": "mm",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "torpedo",
+            "params": {
+              "length": 60.0,
+              "max_diameter": 20.0,
+              "nose_fraction": 0.3,
+              "tail_fraction": 0.3,
+              "tail_diameter": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_torus",
+      "description": "Add a torus primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "major_r",
+          "type": "number",
+          "description": "Major radius (ring)",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "minor_r",
+          "type": "number",
+          "description": "Minor radius (cross-section)",
+          "units": "mm",
+          "default": 3,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "torus",
+            "params": {
+              "major_r": 10,
+              "minor_r": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_tube",
+      "description": "Add a tube primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "outer_r",
+          "type": "number",
+          "description": "Outer radius",
+          "units": "mm",
+          "default": 8,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "inner_r",
+          "type": "number",
+          "description": "Inner radius",
+          "units": "mm",
+          "default": 5,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height",
+          "units": "mm",
+          "default": 10,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "tube",
+            "params": {
+              "outer_r": 8,
+              "inner_r": 5,
+              "height": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_wedge",
+      "description": "Add a wedge primitive to the scene.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "array",
+          "description": "Width, depth, height",
+          "units": "mm",
+          "default": [
+            20,
+            20,
+            12
+          ],
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "center",
+          "type": "array",
+          "description": "Translation of the primitive",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "Combine mode (add|cut|intersect)",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "body.add",
+        "args": {
+          "feature": {
+            "type": "wedge",
+            "params": {
+              "size": [
+                20,
+                20,
+                12
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_chamfer",
+      "description": "Add a chamfer to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Chamfer distance. Also accepted as distance",
+          "units": "mm",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "size2",
+          "type": "number",
+          "description": "Another distance on the other side of the edge",
+          "units": "mm",
+          "default": null,
+          "minimum": 0.01,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Or the angle it goes down at from the side that size is measured on; 45 is alike on a square edge",
+          "units": "deg",
+          "default": null,
+          "minimum": 1,
+          "maximum": 89,
+          "required": false
+        },
+        {
+          "name": "side",
+          "type": "array",
+          "description": "With size2 or angle: size is measured on the side of the edge that looks most this way",
+          "units": "",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "only",
+          "type": "boolean",
+          "description": "Just the edges that are named. Left out, it goes on along those that run on from them without a corner",
+          "units": "",
+          "default": false,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "Edge selector (fingerprint or selector)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "chamfer",
+          "params": {
+            "size": 1.0,
+            "size2": null,
+            "angle": null,
+            "side": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "only": false
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_circular_pattern",
+      "description": "Add a circular_pattern to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "description": "How many, with the first one",
+          "units": "",
+          "default": 6,
+          "minimum": 1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "The whole turn; 360 is all the way round",
+          "units": "deg",
+          "default": 360,
+          "minimum": -360,
+          "maximum": 360,
+          "required": false
+        },
+        {
+          "name": "origin",
+          "type": "array",
+          "description": "A point on the axis",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "axis",
+          "type": "array",
+          "description": "Axis vector",
+          "units": "",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "circular_pattern",
+          "params": {
+            "count": 6,
+            "angle": 360,
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_draft",
+      "description": "Add a draft to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Draft angle in degrees",
+          "units": "deg",
+          "default": 3.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "pull_dir",
+          "type": "array",
+          "description": "Pull direction vector",
+          "units": "",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "neutral_origin",
+          "type": "array",
+          "description": "Neutral plane origin",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "neutral_normal",
+          "type": "array",
+          "description": "Neutral plane normal",
+          "units": "",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "The face, or {faces: [...]} for several",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "draft",
+          "params": {
+            "angle": 3.0,
+            "pull_dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "neutral_origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "neutral_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_fill",
+      "description": "Add a fill to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "fill",
+          "params": {}
+        }
+      }
+    },
+    {
+      "name": "apply_fillet",
+      "description": "Add a fillet to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Fillet radius. Also accepted as radius",
+          "units": "mm",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "only",
+          "type": "boolean",
+          "description": "Just the edges that are named. Left out, it goes on along those that run on from them without a corner",
+          "units": "",
+          "default": false,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "Edge selector (fingerprint or selector)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "fillet",
+          "params": {
+            "size": 1.0,
+            "only": false
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_hollow",
+      "description": "Add a hollow to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "wall",
+          "type": "number",
+          "description": "Wall thickness",
+          "units": "mm",
+          "default": 2,
+          "minimum": 0.4,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "drain",
+          "type": "number",
+          "description": "Width of a hole in the bottom of each hollow; 0 for none",
+          "units": "mm",
+          "default": 0,
+          "minimum": 0,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "hollow",
+          "params": {
+            "wall": 2,
+            "drain": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_lighten",
+      "description": "Add a lighten to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "triangles",
+          "type": "integer",
+          "description": "About how many triangles to keep",
+          "units": "",
+          "default": null,
+          "minimum": 100,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "lighten",
+          "params": {
+            "triangles": null
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_linear_pattern",
+      "description": "Add a linear_pattern to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "description": "Pattern count",
+          "units": "",
+          "default": 2,
+          "minimum": 1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "description": "Spacing distance",
+          "units": "mm",
+          "default": 20.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "direction",
+          "type": "array",
+          "description": "Direction vector",
+          "units": "",
+          "default": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "linear_pattern",
+          "params": {
+            "count": 2,
+            "spacing": 20.0,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_mend",
+      "description": "Add a mend to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "crumbs",
+          "type": "number",
+          "description": "Loose bits up to this part of the largest piece go away",
+          "units": "%",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 50,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "mend",
+          "params": {
+            "crumbs": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_mirror",
+      "description": "Add a mirror to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "array",
+          "description": "Plane origin",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "normal",
+          "type": "array",
+          "description": "Plane normal",
+          "units": "",
+          "default": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "combine",
+          "type": "boolean",
+          "description": "Fuse with original body",
+          "units": "",
+          "default": true,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "mirror",
+          "params": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "combine": true
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_pushpull",
+      "description": "Add a pushpull to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "description": "How far out of the part; less than 0 goes in",
+          "units": "mm",
+          "default": 0.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "how",
+          "type": "string",
+          "description": "What the sides beside it do: follow lets them go on as they run, straight puts a bar on it",
+          "units": "",
+          "default": "straight",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "The face, or {faces: [...]} for several",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "pushpull",
+          "params": {
+            "distance": 0.0,
+            "how": "straight"
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_reshape",
+      "description": "Add a reshape to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "by",
+          "type": "array",
+          "description": "How far every corner of the target goes",
+          "units": "mm",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "array",
+          "description": "Or where each of them goes, one place for each",
+          "units": "mm",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "{corners: [{at: [x, y, z]}, ...]}, in the body's own measure. An edge is its two corners, a side all of its own",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "reshape",
+          "params": {
+            "by": null,
+            "to": null
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_resize",
+      "description": "Add a resize to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "factor",
+          "type": "array",
+          "description": "How many times as large along X, Y and Z",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "array",
+          "description": "The point that stays where it is",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "resize",
+          "params": {
+            "factor": null,
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_shell",
+      "description": "Add a shell to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "description": "Wall thickness",
+          "units": "mm",
+          "default": 2,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "Face selector (fingerprint or selector)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "shell",
+          "params": {
+            "thickness": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_trim",
+      "description": "Add a trim to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "array",
+          "description": "A point the cut goes through",
+          "units": "mm",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "normal",
+          "type": "array",
+          "description": "The way to the side that stays",
+          "units": "",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "trim",
+          "params": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_without",
+      "description": "Add a without to a body, as a step of its own.",
+      "surface": "http",
+      "http_route": "/forma/document/op",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "dict",
+          "description": "The faces that go, {faces: [...]} for several: a round, a hole or a bump. The part closes over them",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "whole",
+          "type": "boolean",
+          "description": "With a side of a hole or a bump all of its sides go",
+          "units": "",
+          "default": false,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "op": "feature.add",
+        "body": "b1",
+        "args": {
+          "type": "without",
+          "params": {
+            "whole": false
+          }
+        }
+      }
+    },
+    {
+      "name": "scene_types",
+      "description": "Catalogue of every primitive and modifier the scene model builds, with exact parameter names, units and defaults.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_types",
+      "params": [],
+      "example_call": null
+    },
+    {
+      "name": "scene_add",
+      "description": "Add one primitive (box, cylinder, ...) or modifier to a project's parametric scene and return the measured result.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_add",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "description": "Primitive or modifier type (see scene_types)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "params",
+          "type": "string",
+          "description": "JSON object of parameters in mm",
+          "units": "",
+          "default": "{}",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "add | cut | intersect",
+          "units": "",
+          "default": "add",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "transform",
+          "type": "string",
+          "description": "JSON object: pos / rot / scale / mirror",
+          "units": "",
+          "default": "{}",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "JSON object: modifier target selector",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "bracket",
+        "type": "cylinder",
+        "params": "{\"radius\":3.25,\"height\":10,\"center\":[25,20,3]}",
+        "mode": "cut"
+      }
+    },
+    {
+      "name": "scene_update",
+      "description": "Change one feature's params, transform, mode or name; the part rebuilds with later features attached.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_update",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "feature_id",
+          "type": "string",
+          "description": "Feature id",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "params",
+          "type": "string",
+          "description": "JSON object of parameter changes",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "transform",
+          "type": "string",
+          "description": "JSON object of transform changes",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "add | cut | intersect",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Feature label",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": null
+    },
+    {
+      "name": "scene_delete",
+      "description": "Remove a feature and rebuild.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_delete",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "feature_id",
+          "type": "string",
+          "description": "Feature id",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": null
+    },
+    {
+      "name": "scene_undo",
+      "description": "Undo the last scene operation.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_undo",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": null
+    },
+    {
+      "name": "scene_redo",
+      "description": "Redo the last undone scene operation.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_redo",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": null
+    },
+    {
+      "name": "scene_state",
+      "description": "Read a project's scene: features, faces, edges, bbox, a face list for targets, measured size and volume, STEP path.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_scene_state",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name under projects/",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": null
+    },
+    {
+      "name": "generate",
+      "description": "Generate a STEP file from build123d Python code or a natural language description.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_generate",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "Python source filename (e.g. box.py)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "description": "build123d Python defining gen_step(), or a mesh source defining gen_mesh()",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Natural language part description",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "description": "Custom STEP output path",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "description": "Codegen provider override",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "Model override",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "expected",
+          "type": "string",
+          "description": "Target from the spec as JSON: {\"bbox\":[x,y,z],\"volume\":mm3,\"relief\":{...},\"min_wall\":{...}}; the part is measured against it",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "timeout_s",
+          "type": "integer",
+          "description": "Seconds the build may take",
+          "units": "s",
+          "default": 120,
+          "minimum": 10,
+          "maximum": 3600,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "filename": "box.py",
+        "description": "50mm cube with 5mm holes",
+        "expected": "{\"bbox\":[50,50,50],\"volume\":124018}"
+      }
+    },
+    {
+      "name": "inspect",
+      "description": "Run geometric inspection on a STEP file: bounding box, volume, area, face/edge counts, reference planes.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_inspect",
+      "params": [
+        {
+          "name": "step_path",
+          "type": "string",
+          "description": "Absolute path to STEP file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "step_path": "/home/user/projects/demo/STEP/demo.step"
+      }
+    },
+    {
+      "name": "inspect_diff",
+      "description": "Compare two STEP files and report geometric differences.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_inspect_diff",
+      "params": [
+        {
+          "name": "left_step",
+          "type": "string",
+          "description": "Absolute path to before STEP",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "right_step",
+          "type": "string",
+          "description": "Absolute path to after STEP",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "left_step": "/tmp/a.step",
+        "right_step": "/tmp/b.step"
+      }
+    },
+    {
+      "name": "blueprint",
+      "description": "Generate an ASME engineering drawing (DXF + PDF) from a STEP file.",
+      "surface": "mcp",
+      "http_route": "/forma/blueprint",
+      "http_method": "GET",
+      "mcp_tool": "gary_blueprint",
+      "params": [
+        {
+          "name": "step_path",
+          "type": "string",
+          "description": "Path to STEP file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "output_dxf",
+          "type": "string",
+          "description": "Output DXF path",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "views",
+          "type": "string",
+          "description": "Comma-separated views",
+          "units": "",
+          "default": "front,top,right,iso",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "sheet",
+          "type": "string",
+          "description": "Sheet size",
+          "units": "",
+          "default": "A3",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "material",
+          "type": "string",
+          "description": "Material for title block",
+          "units": "",
+          "default": "ASA",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Drawing title",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "section",
+          "type": "string",
+          "description": "Section plane spec (e.g. z=10)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "pdf",
+          "type": "boolean",
+          "description": "Export PDF",
+          "units": "",
+          "default": true,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "step_path": "/tmp/demo.step",
+        "views": "front,top,right,iso",
+        "sheet": "A3"
+      }
+    },
+    {
+      "name": "render",
+      "description": "Render a PNG snapshot of a STEP file.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_render",
+      "params": [
+        {
+          "name": "step_path",
+          "type": "string",
+          "description": "Path to STEP file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "camera",
+          "type": "string",
+          "description": "Camera preset (iso, front, top, right, ...)",
+          "units": "",
+          "default": "iso",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "description": "Render style (solid, technical, clay, ...)",
+          "units": "",
+          "default": "solid",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "views",
+          "type": "string",
+          "description": "One image (\"iso\") or a four-view sheet (\"sheet\")",
+          "units": "",
+          "default": "iso",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "step_path": "/tmp/demo.step",
+        "camera": "iso",
+        "preset": "solid"
+      }
+    },
+    {
+      "name": "lint",
+      "description": "Check a STEP or mesh for coincident faces, bodies below the floor, and walls under the nozzle limit.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_lint",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Path to a STEP or mesh file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "eps",
+          "type": "number",
+          "description": "Coincidence tolerance",
+          "units": "mm",
+          "default": 0.05,
+          "minimum": 0.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "min_wall_mm",
+          "type": "number",
+          "description": "Wall limit; 0 skips the check",
+          "units": "mm",
+          "default": 0.8,
+          "minimum": 0.0,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "floor",
+          "type": "number",
+          "description": "Deck plane; a body below it is a finding",
+          "units": "mm",
+          "default": 0.0,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "samples",
+          "type": "integer",
+          "description": "Ray samples for the wall check",
+          "units": "",
+          "default": 2000,
+          "minimum": 1,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "path": "/tmp/mountain.stl",
+        "min_wall_mm": 1.6
+      }
+    },
+    {
+      "name": "min_wall",
+      "description": "Measure wall thickness around a point by ray cast: min, p05, median, and where the thinnest readings are.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_min_wall",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Path to a STEP or mesh file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "around",
+          "type": "string",
+          "description": "\"x,y,z\" in mm; blank measures the whole part",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "dia",
+          "type": "number",
+          "description": "Diameter of the sampled sphere",
+          "units": "mm",
+          "default": 20.0,
+          "minimum": 0.1,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "samples",
+          "type": "integer",
+          "description": "Ray samples",
+          "units": "",
+          "default": 2000,
+          "minimum": 1,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "path": "/tmp/mountain.stl",
+        "around": "133.5,-125,60",
+        "dia": 24
+      }
+    },
+    {
+      "name": "dfm",
+      "description": "Check manufacturability in mm/mm3 for FDM, sheet metal, CNC or injection molding; report automated and manual coverage.",
+      "surface": "mcp",
+      "http_route": "/forma/dfm",
+      "http_method": "POST",
+      "mcp_tool": "gary_dfm",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Path to STEP or mesh",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "process",
+          "type": "string",
+          "description": "fdm|sheet_metal|cnc|injection_molding",
+          "units": "",
+          "default": "fdm",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "path": "projects/demo/STEP/demo.step",
+        "process": "fdm"
+      }
+    },
+    {
+      "name": "lookup",
+      "description": "Query GaryCAD's marine engineering reference databases (materials, fasteners, gaskets, etc.).",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_lookup",
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "description": "Database category",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search term",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "fastener_type",
+          "type": "string",
+          "description": "Filter for fastener category (hex, countersunk, pan, nut, washer, nyloc)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "description": "Filter for insert variant (short, standard, long)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "category": "material",
+        "query": "ASA"
+      }
+    },
+    {
+      "name": "parts_search",
+      "description": "Search the step.parts catalog for standard CAD parts (screws, nuts, bearings, etc.).",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_parts_search",
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search terms",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "description": "Filter by category",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "family",
+          "type": "string",
+          "description": "Filter by family (e.g. socket-head-cap-screw)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "standard",
+          "type": "string",
+          "description": "Filter by standard (e.g. ISO 4762)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max results",
+          "units": "",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "query": "M3 socket head",
+        "category": "fastener",
+        "limit": 5
+      }
+    },
+    {
+      "name": "parts_download",
+      "description": "Download a STEP file from the step.parts catalog.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_parts_download",
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search query to find and download",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "part_id",
+          "type": "string",
+          "description": "Specific part ID from search results",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "out_dir",
+          "type": "string",
+          "description": "Download directory",
+          "units": "",
+          "default": "",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "query": "M5 hex nut"
+      }
+    },
+    {
+      "name": "pipeline",
+      "description": "Run the full GaryCAD pipeline: generate STEP -> inspect -> blueprint -> optional slice.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_pipeline",
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "Source filename",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "description": "build123d Python source",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Natural language description for NIM codegen",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "material",
+          "type": "string",
+          "description": "Material",
+          "units": "",
+          "default": "ASA",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "filename": "bracket.py",
+        "description": "a mounting bracket"
+      }
+    },
+    {
+      "name": "project_list",
+      "description": "List all GaryCAD projects and their contents.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_project_list",
+      "params": [],
+      "example_call": {}
+    },
+    {
+      "name": "project_create",
+      "description": "Create a new GaryCAD project with directory structure and SPEC.md template.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_project_create",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Project name (kebab-case)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Short description",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "material",
+          "type": "string",
+          "description": "Default material",
+          "units": "",
+          "default": "ASA",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "name": "cable-junction",
+        "description": "A waterproof cable junction box"
+      }
+    },
+    {
+      "name": "printer_status",
+      "description": "Get Prusa Core ONE L printer status (state, temperatures, current job).",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_printer_status",
+      "params": [],
+      "example_call": {}
+    },
+    {
+      "name": "printer_slice",
+      "description": "Slice an STL/3MF file to gcode with material-matched print profile.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_printer_slice",
+      "params": [
+        {
+          "name": "input_path",
+          "type": "string",
+          "description": "Path to STL or 3MF",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "material",
+          "type": "string",
+          "description": "Material profile",
+          "units": "",
+          "default": "ASA",
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "description": "Output gcode path",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "input_path": "/tmp/part.stl",
+        "material": "ASA"
+      }
+    },
+    {
+      "name": "printer_upload",
+      "description": "Upload a gcode file to the Prusa Core ONE L printer.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_printer_upload",
+      "params": [
+        {
+          "name": "filepath",
+          "type": "string",
+          "description": "Path to gcode file",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "filepath": "/tmp/part.gcode"
+      }
+    },
+    {
+      "name": "printer_print",
+      "description": "Start printing a gcode file already on the printer.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_printer_print",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "Gcode filename on printer",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "filename": "bracket.gcode"
+      }
+    },
+    {
+      "name": "provider_status",
+      "description": "Show code-generation provider status (NVIDIA NIM / Ollama / OpenAI-compatible).",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_provider_status",
+      "params": [],
+      "example_call": {}
+    },
+    {
+      "name": "set_key",
+      "description": "Persist a codegen config value (API key, provider, model) to ~/.config/3d3d/forma.env.",
+      "surface": "mcp",
+      "http_route": null,
+      "http_method": null,
+      "mcp_tool": "gary_set_key",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Config key name (e.g. NVIDIA_API_KEY)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Value to store",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "name": "NVIDIA_API_KEY",
+        "value": "nvapi-..."
+      }
+    },
+    {
+      "name": "import_file",
+      "description": "Bring a STEP, BREP, STL, 3MF, OBJ, GLB or glTF file into a project, one body for each solid in it.",
+      "surface": "http",
+      "http_route": "/forma/document/import",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "Its name, with the ending",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "data_b64",
+          "type": "string",
+          "description": "The file in base64",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "filename": "part.stl",
+        "data_b64": "..."
+      }
+    },
+    {
+      "name": "check",
+      "description": "Is the part right to print, and do the bodies fit each other? Every kind but slice answers at once.",
+      "surface": "http",
+      "http_route": "/forma/check",
+      "http_method": "POST",
+      "mcp_tool": null,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "description": "Project name",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "kinds",
+          "type": "list",
+          "description": "Any of walls, overhang, room, fit, interference, slice",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": true
+        },
+        {
+          "name": "bodies",
+          "type": "list",
+          "description": "Body ids (left out: every body that is shown)",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "clearance",
+          "type": "number",
+          "description": "For fit: the least gap on each side, mm",
+          "units": "mm",
+          "default": 0.2,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        },
+        {
+          "name": "printer",
+          "type": "dict",
+          "description": "{id} from the printers of /forma/config, or {size:[x,y,z]}",
+          "units": "",
+          "default": null,
+          "minimum": null,
+          "maximum": null,
+          "required": false
+        }
+      ],
+      "example_call": {
+        "project": "demo",
+        "kinds": [
+          "walls",
+          "overhang"
+        ]
+      }
+    }
+  ]
+}

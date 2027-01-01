@@ -1,0 +1,20 @@
+# Repo-source development environment.
+#
+# This is for running tests and tools from a source checkout. Skill runtime
+# requirements remain skill-local and should be installed from inside each
+# skill directory when validating packaged skill behavior.
+
+# The CAD core comes from requirements.txt (cad 0.11.30, build123d 0.13.0). cad is installed
+# editable from the vendored source at packages/cad, so the running package is byte-for-byte
+# the pinned upstream commit (see VENDOR.md).
+
+ezdxf
+playwright     # drives a browser in the work orders' probes; the app draws without one
+pymupdf        # reads the drawings' PDFs back in tests; AGPL, so the app does without it
+
+# Extra third-party requirements used by repo tests.
+networkx
+lxml
+pytest
+trimesh
+fast-simplification

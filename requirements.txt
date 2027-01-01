@@ -1,0 +1,24 @@
+# GaryCAD = vendored CAD Skills core (earthtojake/text-to-cad) + 3D3D overlay.
+# See VENDOR.md for the pinned upstream commit and refresh procedure.
+
+# --- CAD core: build123d 0.13 on OCCT 8.0 ---
+-e ./packages/cad[build123d]
+build123d==0.13.0
+cadquery-ocp-novtk>=8,<8.1
+# Modelled fasteners, threads and bearings (WO-117). Apache-2.0, build123d's own author.
+bd_warehouse==0.4.0
+
+# --- 3D3D overlay ---
+mcp>=1.27.0,<2.0.0   # forma_mcp server
+ezdxf                # overlay/blueprint DXF
+httpx                # nim client
+trimesh              # mesh utilities
+scipy                # welding a mesh's corners on export
+fast-simplification  # STL import remesh (trimesh's quadric decimation backend)
+numpy
+manifold3d           # exact half-space split (forma_cad/ops.py split_by_plane) + studio booleans
+
+# Geometry ray checks and offline benchmark fixtures.
+rtree
+networkx
+PyYAML

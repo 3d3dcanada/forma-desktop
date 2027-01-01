@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "garycad"
+version = "3.2.0"
+description = "CAD for AI agents: build exact parts from code, see them, check them against a spec, and export STEP, STL, 3MF and drawings."
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "THIRD-PARTY.md", "forma_mcp/licences/*", "packages/cad/LICENSE"]
+requires-python = ">=3.11,<3.15"
+keywords = ["cad", "mcp", "step", "build123d", "3d-printing", "agents"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Manufacturing",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+# Not here: PyMuPDF, which is AGPL (forma_mcp/pdf.py writes the drawings), and a browser (picture.py draws).
+dependencies = [
+  "bd_warehouse>=0.4,<0.5",
+  "build123d>=0.13,<0.14",
+  "ezdxf>=1.4,<2",
+  "fast-simplification>=0.1",
+  "lxml>=5",
+  "manifold3d>=3,<4",
+  "mcp>=1.27,<2",
+  "networkx>=3",
+  "numpy>=2,<3",
+  "pillow>=11",
+  "rtree>=1.3",
+  "scipy>=1.14",
+  "shapely>=2",
+  "trimesh>=4.6",
+]
+
+[project.optional-dependencies]
+parts = ["garycad-parts>=1,<2"]
+# mcp 1.x brings httpx too. Named here for what uses it, so that it stays when mcp moves on.
+gen = ["httpx>=0.27,<1"]
+printer = ["httpx>=0.27,<1"]
+
+[project.scripts]
+garycad = "forma_mcp.__main__:main"
+forma-mcp = "forma_mcp.__main__:main"          # its old name, for one more version
+
+[tool.hatch.build.targets.wheel]
+packages = ["garycad", "forma_mcp", "forma_cad", "nim", "overlay", "skills-garycad", "packages/cad/src/cad"]
+exclude = [
+  "**/tests",
+  "forma_cad/selfcheck.py",
+  "forma_cad/generators",
+  "nim/bench.py",
+  "nim/eval.py",
+  "packages/cad/src/cad/_internal/dfm/README.md",    # for the people who write the checks; no code reads it
+]
+
+[tool.hatch.build.hooks.custom]          # adds `domains`
+
+[tool.hatch.build.targets.sdist]
+only-include = ["pyproject.toml", "hatch_build.py", "README.md", "LICENSE", "THIRD-PARTY.md", "garycad", "forma_mcp", "forma_cad", "nim", "overlay", "skills-garycad", "packages/cad/src/cad", "packages/cad/LICENSE"]

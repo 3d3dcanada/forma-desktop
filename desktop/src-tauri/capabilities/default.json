@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "GaryCAD main window — no Tauri IPC used (the UI talks HTTP to the local GaryCAD service).",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

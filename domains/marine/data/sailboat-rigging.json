@@ -1,0 +1,37 @@
+{
+  "stanchion_tubes": {
+    "standard_od_mm": [25, 32],
+    "material": "316 SS",
+    "heights": [
+      { "name": "standard", "mm": 610, "inches": 24 },
+      { "name": "racing", "mm": 762, "inches": 30 },
+      { "name": "ISAF_minimum", "mm": 914, "inches": 36 }
+    ],
+    "wall_thickness_mm": 1.5,
+    "base_bolt_pattern_notes": "Varies by manufacturer. Common: 4-bolt on 50mm or 63mm square pattern."
+  },
+  "lifeline_wire": {
+    "standard_1x19_mm": 4,
+    "standard_coated_mm": 5,
+    "heavy_duty_1x19_mm": 6,
+    "dyneema_alternative_mm": [4, 5],
+    "material": "316 SS 1x19 construction",
+    "notes": "1x19 = single strand, rigid. Coated wire adds ~1mm OD."
+  },
+  "standing_rigging_wire_diameters_mm": [3, 4, 5, 6, 7, 8, 10, 12, 14],
+  "standing_rigging_construction": "1x19 316 SS (standard), rod rigging (racing)",
+  "running_rigging": {
+    "common_diameters_mm": [6, 8, 10, 12, 14, 16],
+    "materials": ["polyester (Dacron)", "Dyneema/Spectra", "Vectran", "PBO/Zylon"],
+    "notes": "Halyards: low-stretch (Dyneema core). Sheets: hand-friendly (polyester cover)."
+  },
+  "common_clevis_pin_sizes_mm": [5, 6, 8, 10, 12, 16, 19, 22, 25],
+  "turnbuckle_thread_sizes_mm": [6, 8, 10, 12, 16, 19],
+  "shackle_common_sizes_mm": [5, 6, 8, 10, 12, 16, 19],
+  "winch_drum_sizes": {
+    "small": { "model_range": "6-16", "line_range_mm": [6, 10], "use": "small keelboats" },
+    "medium": { "model_range": "30-46", "line_range_mm": [10, 14], "use": "30-40ft cruisers" },
+    "large": { "model_range": "48-66", "line_range_mm": [12, 16], "use": "40-50ft boats" },
+    "extra_large": { "model_range": "70+", "line_range_mm": [14, 22], "use": "50ft+ and racing" }
+  }
+}

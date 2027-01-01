@@ -1,0 +1,62 @@
+{
+  "source": "ISO 4762, ISO 4032, DIN 125, DIN 7991, DIN 7985",
+  "material": "316 Stainless Steel (marine grade)",
+  "hex_cap_screws_din912": [
+    { "size": "M2", "head_dia_mm": 3.8, "head_height_mm": 2.0, "socket_mm": 1.5, "pitch_mm": 0.40 },
+    { "size": "M3", "head_dia_mm": 5.5, "head_height_mm": 3.0, "socket_mm": 2.5, "pitch_mm": 0.50 },
+    { "size": "M4", "head_dia_mm": 7.0, "head_height_mm": 4.0, "socket_mm": 3.0, "pitch_mm": 0.70 },
+    { "size": "M5", "head_dia_mm": 8.5, "head_height_mm": 5.0, "socket_mm": 4.0, "pitch_mm": 0.80 },
+    { "size": "M6", "head_dia_mm": 10.0, "head_height_mm": 6.0, "socket_mm": 5.0, "pitch_mm": 1.00 },
+    { "size": "M8", "head_dia_mm": 13.0, "head_height_mm": 8.0, "socket_mm": 6.0, "pitch_mm": 1.25 },
+    { "size": "M10", "head_dia_mm": 16.0, "head_height_mm": 10.0, "socket_mm": 8.0, "pitch_mm": 1.50 },
+    { "size": "M12", "head_dia_mm": 18.0, "head_height_mm": 12.0, "socket_mm": 10.0, "pitch_mm": 1.75 },
+    { "size": "M14", "head_dia_mm": 21.0, "head_height_mm": 14.0, "socket_mm": 12.0, "pitch_mm": 2.00 },
+    { "size": "M16", "head_dia_mm": 24.0, "head_height_mm": 16.0, "socket_mm": 14.0, "pitch_mm": 2.00 }
+  ],
+  "hex_nuts_iso4032": [
+    { "size": "M2", "width_af_mm": 4.0, "height_mm": 1.6, "pitch_mm": 0.40 },
+    { "size": "M3", "width_af_mm": 5.5, "height_mm": 2.4, "pitch_mm": 0.50 },
+    { "size": "M4", "width_af_mm": 7.0, "height_mm": 3.2, "pitch_mm": 0.70 },
+    { "size": "M5", "width_af_mm": 8.0, "height_mm": 4.7, "pitch_mm": 0.80 },
+    { "size": "M6", "width_af_mm": 10.0, "height_mm": 5.2, "pitch_mm": 1.00 },
+    { "size": "M8", "width_af_mm": 13.0, "height_mm": 6.8, "pitch_mm": 1.25 },
+    { "size": "M10", "width_af_mm": 16.0, "height_mm": 8.4, "pitch_mm": 1.50 },
+    { "size": "M12", "width_af_mm": 18.0, "height_mm": 10.8, "pitch_mm": 1.75 },
+    { "size": "M14", "width_af_mm": 21.0, "height_mm": 12.8, "pitch_mm": 2.00 },
+    { "size": "M16", "width_af_mm": 24.0, "height_mm": 14.8, "pitch_mm": 2.00 }
+  ],
+  "flat_washers_din125a": [
+    { "size": "M2", "id_mm": 2.2, "od_mm": 5.0, "thickness_mm": 0.3 },
+    { "size": "M3", "id_mm": 3.2, "od_mm": 7.0, "thickness_mm": 0.5 },
+    { "size": "M4", "id_mm": 4.3, "od_mm": 9.0, "thickness_mm": 0.8 },
+    { "size": "M5", "id_mm": 5.3, "od_mm": 10.0, "thickness_mm": 1.0 },
+    { "size": "M6", "id_mm": 6.4, "od_mm": 12.0, "thickness_mm": 1.6 },
+    { "size": "M8", "id_mm": 8.4, "od_mm": 16.0, "thickness_mm": 1.6 },
+    { "size": "M10", "id_mm": 10.5, "od_mm": 20.0, "thickness_mm": 2.0 },
+    { "size": "M12", "id_mm": 13.0, "od_mm": 24.0, "thickness_mm": 2.5 },
+    { "size": "M14", "id_mm": 15.0, "od_mm": 28.0, "thickness_mm": 2.5 },
+    { "size": "M16", "id_mm": 17.0, "od_mm": 30.0, "thickness_mm": 3.0 }
+  ],
+  "countersunk_din7991": [
+    { "size": "M3", "head_dia_mm": 6.72, "head_height_mm": 1.86, "socket_mm": 2.0, "pitch_mm": 0.50 },
+    { "size": "M4", "head_dia_mm": 8.96, "head_height_mm": 2.48, "socket_mm": 2.5, "pitch_mm": 0.70 },
+    { "size": "M5", "head_dia_mm": 11.2, "head_height_mm": 3.10, "socket_mm": 3.0, "pitch_mm": 0.80 },
+    { "size": "M6", "head_dia_mm": 13.44, "head_height_mm": 3.72, "socket_mm": 4.0, "pitch_mm": 1.00 },
+    { "size": "M8", "head_dia_mm": 17.92, "head_height_mm": 4.96, "socket_mm": 5.0, "pitch_mm": 1.25 },
+    { "size": "M10", "head_dia_mm": 22.4, "head_height_mm": 6.20, "socket_mm": 6.0, "pitch_mm": 1.50 }
+  ],
+  "pan_head_din7985": [
+    { "size": "M3", "head_dia_mm": 6.0, "head_height_mm": 2.4, "drive": "phillips", "pitch_mm": 0.50 },
+    { "size": "M4", "head_dia_mm": 8.0, "head_height_mm": 3.1, "drive": "phillips", "pitch_mm": 0.70 },
+    { "size": "M5", "head_dia_mm": 10.0, "head_height_mm": 3.8, "drive": "phillips", "pitch_mm": 0.80 },
+    { "size": "M6", "head_dia_mm": 12.0, "head_height_mm": 4.6, "drive": "phillips", "pitch_mm": 1.00 }
+  ],
+  "nyloc_nuts_din985": [
+    { "size": "M3", "width_af_mm": 5.5, "height_mm": 4.0, "pitch_mm": 0.50 },
+    { "size": "M4", "width_af_mm": 7.0, "height_mm": 5.0, "pitch_mm": 0.70 },
+    { "size": "M5", "width_af_mm": 8.0, "height_mm": 5.0, "pitch_mm": 0.80 },
+    { "size": "M6", "width_af_mm": 10.0, "height_mm": 6.0, "pitch_mm": 1.00 },
+    { "size": "M8", "width_af_mm": 13.0, "height_mm": 8.0, "pitch_mm": 1.25 },
+    { "size": "M10", "width_af_mm": 16.0, "height_mm": 10.0, "pitch_mm": 1.50 }
+  ]
+}

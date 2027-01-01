@@ -1,0 +1,28 @@
+{
+  "through_hull_fittings": {
+    "thread_type": "NPS (National Pipe Straight) — NOT NPT",
+    "material": "Bronze or 316 SS (marine grade)",
+    "fittings": [
+      { "size": "1/2\"", "hose_id_mm": 12.7, "bore_dia_mm": 15.0, "hull_hole_mm": 22.0, "thread": "3/4-14 NPS" },
+      { "size": "3/4\"", "hose_id_mm": 19.0, "bore_dia_mm": 22.0, "hull_hole_mm": 28.5, "thread": "1-11.5 NPS" },
+      { "size": "1\"", "hose_id_mm": 25.4, "bore_dia_mm": 28.0, "hull_hole_mm": 34.0, "thread": "1.25-11.5 NPS" },
+      { "size": "1-1/4\"", "hose_id_mm": 31.8, "bore_dia_mm": 35.0, "hull_hole_mm": 42.0, "thread": "1.5-11.5 NPS" },
+      { "size": "1-1/2\"", "hose_id_mm": 38.1, "bore_dia_mm": 41.0, "hull_hole_mm": 48.0, "thread": "1.75-11.5 NPS" },
+      { "size": "2\"", "hose_id_mm": 50.8, "bore_dia_mm": 54.0, "hull_hole_mm": 60.0, "thread": "2.375-11.5 NPS" }
+    ]
+  },
+  "hose_barb_sizes_mm": [6.35, 9.53, 12.7, 15.88, 19.05, 25.4, 28.58, 38.1, 50.8],
+  "hose_barb_sizes_imperial": ["1/4\"", "3/8\"", "1/2\"", "5/8\"", "3/4\"", "1\"", "1-1/8\"", "1-1/2\"", "2\""],
+  "hose_clamp_sizes": [
+    { "range_mm": [8, 16], "band_width_mm": 9, "common_use": "small instrument hoses" },
+    { "range_mm": [16, 25], "band_width_mm": 12, "common_use": "1/2\" to 3/4\" hoses" },
+    { "range_mm": [25, 40], "band_width_mm": 12, "common_use": "3/4\" to 1\" hoses" },
+    { "range_mm": [40, 60], "band_width_mm": 12, "common_use": "1-1/2\" to 2\" hoses" },
+    { "range_mm": [60, 80], "band_width_mm": 12, "common_use": "2\" to 3\" hoses" }
+  ],
+  "notes": {
+    "thread_sealant": "Use Teflon tape + pipe dope below waterline. Never use pipe dope alone.",
+    "material_warning": "NEVER mix bronze and stainless below waterline — galvanic corrosion.",
+    "seacock_requirement": "Every through-hull below waterline MUST have a seacock (ball valve)."
+  }
+}

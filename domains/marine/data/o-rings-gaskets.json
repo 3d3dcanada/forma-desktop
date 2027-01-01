@@ -1,0 +1,42 @@
+{
+  "standards": {
+    "AS568": "Imperial (US standard)",
+    "ISO3601": "Metric (international)"
+  },
+  "common_cord_diameters_mm": [1.0, 1.5, 1.78, 2.0, 2.62, 3.0, 3.53, 5.33, 6.99],
+  "as568_series": {
+    "-0xx": { "cord_dia_mm": 1.78, "id_range_mm": "1.07 - 25.12" },
+    "-1xx": { "cord_dia_mm": 2.62, "id_range_mm": "2.90 - 47.22" },
+    "-2xx": { "cord_dia_mm": 3.53, "id_range_mm": "9.19 - 101.19" },
+    "-3xx": { "cord_dia_mm": 5.33, "id_range_mm": "12.37 - 177.17" },
+    "-4xx": { "cord_dia_mm": 6.99, "id_range_mm": "126.37 - 279.27" }
+  },
+  "groove_design_rules": {
+    "static_seal": {
+      "groove_depth_pct_of_cord": [70, 85],
+      "groove_width_pct_of_cord": [110, 130],
+      "compression_pct": [15, 25],
+      "fill_pct_max": 75
+    },
+    "dynamic_seal": {
+      "groove_depth_pct_of_cord": [75, 90],
+      "groove_width_pct_of_cord": [100, 110],
+      "compression_pct": [10, 20],
+      "fill_pct_max": 85
+    },
+    "general": {
+      "corner_radius_min_mm": 0.3,
+      "stretch_max_pct": 5,
+      "surface_finish_ra_um": 3.2,
+      "draft_angle_deg": 0
+    }
+  },
+  "materials": [
+    { "name": "NBR (Buna-N)", "temp_min_c": -30, "temp_max_c": 120, "oil_resistant": true, "uv_resistant": false, "marine_use": "below waterline, fuel systems" },
+    { "name": "EPDM", "temp_min_c": -50, "temp_max_c": 150, "oil_resistant": false, "uv_resistant": true, "marine_use": "deck hardware, above waterline, potable water" },
+    { "name": "Silicone", "temp_min_c": -60, "temp_max_c": 230, "oil_resistant": false, "uv_resistant": true, "marine_use": "electronics enclosures, food-safe, high temp" },
+    { "name": "Viton/FKM", "temp_min_c": -20, "temp_max_c": 200, "oil_resistant": true, "uv_resistant": true, "marine_use": "engine room, fuel systems, chemical resistance" },
+    { "name": "TPU 95A (printed)", "temp_min_c": -40, "temp_max_c": 80, "oil_resistant": false, "uv_resistant": true, "marine_use": "custom prototypes, non-critical seals" }
+  ],
+  "marine_recommendation": "EPDM or Silicone for salt/UV resistance. Viton for fuel systems."
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "garycad": {
+      "command": "sh",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/forma_mcp/start.sh"],
+      "env": {
+        "GARY_MCP_PROFILE": "full"
+      }
+    }
+  }
+}
